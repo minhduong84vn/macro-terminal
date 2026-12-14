@@ -1,0 +1,118 @@
+{
+  "updated_at": "2026-12-14 03:34:03 UTC",
+  "source": "GitHub Actions Python ETL v3.0 (FRED + BLS v2 + BEA + Treasury FiscalData + CFTC + Coinbase)",
+  "plumbing": {
+    "wresbal_b": 3220.0,
+    "treast_b": 4215.0,
+    "treast_4w_change_b": 0.0,
+    "wtregen_b": 785.0,
+    "on_rrp_b": 185.0
+  },
+  "fed_news": [
+    {
+      "title": "Federal Reserve issues FOMC statement",
+      "pub_date": "Wed, 9 Dec 2026 19:00:00 GMT",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "pub_date": "Wed, 9 Dec 2026 19:00:00 GMT",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm"
+    },
+    {
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "pub_date": "Tue, 24 Nov 2026 19:00:00 GMT",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm"
+    },
+    {
+      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "pub_date": "Wed, 18 Nov 2026 19:00:00 GMT",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm"
+    },
+    {
+      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "pub_date": "Thu, 12 Nov 2026 17:45:00 GMT",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+    }
+  ],
+  "macro": {
+    "cpi_idx": 337.196,
+    "cpi_mom": 0.28,
+    "cpi_yoy": 2.75,
+    "pce_idx": 131.312,
+    "pce_mom": 0.29,
+    "pce_yoy": 2.82,
+    "bea_release_scan": [
+      "Personal Income and Outlays, November 2026        "
+    ],
+    "nfp_total": 159209.0,
+    "nfp_chg": 142,
+    "nfp_3m": 158,
+    "unemp": 4.0,
+    "dxy": 106.85,
+    "brent": 101.36,
+    "wti": 96.8
+  },
+  "mmf": {
+    "total_aum": 8090.0,
+    "qoq_flow": 0.0,
+    "retail_flow": 0.0,
+    "inst_flow": 0.0,
+    "tbill_share": 47.47,
+    "repo_share": 19.28,
+    "as_of": "2026-Q3"
+  },
+  "rates": {
+    "sofr": 4.15,
+    "iorb": 4.15,
+    "us30y": 5.3,
+    "real10y": 1.92
+  },
+  "risk": {
+    "hy_spread": 376,
+    "hy_change_1w": 0,
+    "vix_prev": 18.46,
+    "vix_curr": 26.23
+  },
+  "gold": {
+    "cot_net_pct": 2.56,
+    "cot_index": 16
+  },
+  "btc": {
+    "spot": 47355.29,
+    "cot_net_contracts": -226,
+    "cot_weekly_change": -3182,
+    "cot_index": 35,
+    "fear_greed": 6
+  },
+  "recent_auctions": [
+    {
+      "term": "5-Year",
+      "type": "Note",
+      "issue_date": "2026-10-30",
+      "high_yield": "null",
+      "bid_to_cover": "null"
+    },
+    {
+      "term": "19-Year 10-Month",
+      "type": "Bond",
+      "issue_date": "2026-10-23",
+      "high_yield": "null",
+      "bid_to_cover": "null"
+    },
+    {
+      "term": "13-Week",
+      "type": "Bill",
+      "issue_date": "2026-10-22",
+      "high_yield": "null",
+      "bid_to_cover": "null"
+    },
+    {
+      "term": "6-Week",
+      "type": "Bill",
+      "issue_date": "2026-10-22",
+      "high_yield": "null",
+      "bid_to_cover": "null"
+    }
+  ]
+}
