@@ -1,0 +1,31 @@
+name: Auto Update Macro & Liquidity Data
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Macro ETL Pipeline
+        run: python etl_macro_pipeline.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Macro ETL Bot"
+          git add macro_data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update macro_data.json" && git push)
