@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top-Down Macro, Geopolitical & Liquidity Terminal v3.0</title>
+  <style>
+    :root {
+      --bg-base: #090e17;
+      --bg-panel: #101826;
+      --bg-card: #152032;
+      --bg-card-alt: #0d1420;
+      --border-subtle: #1f2e45;
+      --border-bright: #2c4163;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #2dd4bf;
+      --cyan-bright: #22d3ee;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --coral: #f43f5e;
+      --orange: #fb923c;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, rgba(45, 212, 191, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Panels & Cards */
+    .panel {
+      background: linear-gradient(180deg, rgba(21, 32, 50, 0.96) 0%, rgba(15, 23, 36, 0.99) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 14px 34px -10px rgba(2, 6, 23, 0.85);
+    }
+
+    .panel-header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tier-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .tier-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .tier-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-5 { grid-column: span 5; }
+
+    @media (max-width: 1024px) {
+      .grid-3, .grid-4, .grid-12 { grid-template-columns: 1fr; }
+      .col-span-7, .col-span-5 { grid-column: span 1; }
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Sub-cards */
+    .sub-card {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .sub-card-amber {
+      background-color: var(--bg-card-alt);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .sub-card-cyan {
+      background-color: var(--bg-card-alt);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .inner-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background-color: #1e2d45; border-color: var(--border-bright); }
+    .btn-cyan { border-color: rgba(45, 212, 191, 0.45); color: var(--cyan); }
+    .btn-sky { border-color: rgba(56, 189, 248, 0.45); color: var(--sky); }
+    .btn-amber { background-color: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.5); color: var(--amber-light); }
+    .btn-amber:hover { background-color: rgba(245, 158, 11, 0.24); }
+    .btn-primary { background-color: #0d9488; border-color: #14b8a6; color: #ffffff; }
+    .btn-primary:hover { background-color: #0f766e; }
+
+    .preset-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+    .preset-btn:hover { color: #fff; border-color: var(--border-bright); }
+    .preset-btn.active {
+      background-color: #0d9488;
+      border-color: #2dd4bf;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card-alt);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { color: #fff; }
+    .tab-btn.active {
+      background-color: rgba(245, 158, 11, 0.18);
+      border-color: var(--amber);
+      color: #fde68a;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-cyan { background: rgba(45, 212, 191, 0.15); border: 1px solid rgba(45, 212, 191, 0.4); color: var(--cyan); }
+    .badge-sky { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--sky); }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: var(--amber-light); }
+    .badge-coral { background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.45); color: #fda4af; }
+    .badge-slate { background: #162032; border: 1px solid #26354d; color: var(--text-muted); }
+
+    /* Inline Click-to-Edit */
+    .editable, .editable-amber {
+      cursor: pointer;
+      padding: 0 4px;
+      border-radius: 4px;
+      display: inline-block;
+      transition: background 0.15s ease;
+    }
+    .editable { border-bottom: 1.5px dashed rgba(45, 212, 191, 0.7); }
+    .editable:hover { background: rgba(45, 212, 191, 0.18); }
+    .editable-amber { border-bottom: 1.5px dashed rgba(245, 158, 11, 0.75); }
+    .editable-amber:hover { background: rgba(245, 158, 11, 0.18); }
+
+    .inline-input {
+      background: #080d15;
+      color: #ffffff;
+      border: 1.5px solid var(--cyan);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: inherit;
+      font-weight: 700;
+      width: 92px;
+      outline: none;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      background-color: #0c131f;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .callout-sky { border-color: rgba(56, 189, 248, 0.35); }
+    .callout-coral { border-color: rgba(244, 63, 94, 0.38); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid rgba(31, 46, 69, 0.65); }
+
+    tr.active-regime {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.16) 0%, rgba(16, 24, 38, 0.96) 100%);
+      outline: 1.5px solid var(--cyan-bright);
+    }
+
+    /* Typography helpers */
+    .mono { font-family: var(--font-mono); }
+    .text-cyan { color: var(--cyan); }
+    .text-sky { color: var(--sky); }
+    .text-amber { color: var(--amber-light); }
+    .text-coral { color: #fb7185; }
+    .text-orange { color: var(--orange); }
+    .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+
+    /* Gauges */
+    .gauge-needle {
+      transform-origin: 160px 145px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Portfolio Allocation Bar */
+    .alloc-track {
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: #1a2538;
+      border: 1px solid var(--border-bright);
+    }
+    .alloc-seg { height: 100%; transition: width 0.45s ease; }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 15, 0.86);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .hidden { display: none !important; }
+    .modal-box {
+      background: #111927;
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      max-width: 880px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0c131f;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    pre.code-block {
+      background: #070b12;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      background: #131d2e;
+      border: 1px solid var(--cyan);
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      max-width: 420px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: #090e17;
+      border: 1px solid var(--border-bright);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--cyan); }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast hidden">
+    <span id="toastIcon">⚡</span>
+    <span id="toastMsg" style="flex:1;">Đã cập nhật dữ liệu</span>
+    <button onclick="hideToast()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-weight:bold;">✕</button>
+  </div>
+
+  <!-- Modal: Python ETL & GitHub Actions Deploy -->
+  <div id="etlModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="mono text-amber" style="font-size:11px;">FINTECH HYBRID PIPELINE • PYTHON ETL v3.0</div>
+          <div style="font-size:17px;font-weight:800;color:#fff;">Mã Nguồn Robot Python (BLS + BEA/FRED + QRA + Brent/WTI + Fed Plumbing)</div>
+        </div>
+        <button class="btn" onclick="closeEtlModal()">✕ Đóng</button>
+      </div>
+      <div class="modal-body">
+        <div class="inner-box" style="font-size:12.5px;color:#cbd5e1;">
+          <strong class="text-cyan">Cách triển khai GitHub + Python tự động 100%:</strong> Tải 2 file bên dưới (<code class="text-amber">etl_macro_pipeline.py</code> và <code class="text-amber">update_macro.yml</code>) cùng file HTML này (đổi tên thành <code class="text-amber">index.html</code>) đưa lên GitHub Pages. Robot chạy mỗi 6 tiếng hoàn toàn miễn phí.
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+            <span class="mono text-sky font-bold" style="font-size:12px;">1. File: etl_macro_pipeline.py (v3.0 Full)</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sky" onclick="downloadCode('codePy', 'etl_macro_pipeline.py')">⬇️ Tải file .py</button>
+              <button class="btn btn-cyan" onclick="copyCode('codePy')">📋 Copy Python</button>
+            </div>
+          </div>
+          <pre id="codePy" class="code-block">import csv, io, json, re, urllib.request
+from datetime import datetime, timezone
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (MacroGeopoliticalTerminalETL/3.0)"}
+
+def fetch_text(url, timeout=20):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+def fetch_json(url, timeout=20, payload=None):
+    headers = dict(HEADERS)
+    data = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="ignore"))
+
+def fetch_fred(series_id, limit=24):
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    reader = csv.reader(io.StringIO(fetch_text(url)))
+    next(reader, None)
+    rows = []
+    for r in reader:
+        if len(r) &gt;= 2 and r[1] not in ("", "."):
+            try:
+                rows.append((r[0].strip(), float(r[1])))
+            except ValueError:
+                pass
+    return rows[-limit:]
+
+def fetch_bls_v2():
+    url = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+    y = datetime.now(timezone.utc).year
+    payload = {"seriesid": ["CUUR0000SA0", "CES0000000001", "LNS14000000"], "startyear": str(y - 1), "endyear": str(y)}
+    res = fetch_json(url, payload=payload)
+    out = {}
+    for s in res.get("Results", {}).get("series", []):
+        items = [d for d in s.get("data", []) if d.get("period", "").startswith("M") and d.get("period") != "M13"]
+        items.sort(key=lambda x: (x["year"], x["period"]))
+        out[s["seriesID"]] = [(f"{x['year']}-{x['period'][1:]}", float(x["value"])) for x in items]
+    return out
+
+def safe(fn, default=None):
+    try:
+        return fn()
+    except Exception:
+        return default
+
+def main():
+    bls = safe(fetch_bls_v2, {})
+    cpi_s, nfp_s, unemp_s = bls.get("CUUR0000SA0", []), bls.get("CES0000000001", []), bls.get("LNS14000000", [])
+    pce_s = safe(lambda: fetch_fred("PCEPILFE", 15), [])
+    dxy_s = safe(lambda: fetch_fred("DTWEXBGS", 5), [])
+    brent_s = safe(lambda: fetch_fred("DCOILBRENTEU", 5), [])
+    wti_s = safe(lambda: fetch_fred("DCOILWTICO", 5), [])
+    wresbal_s = safe(lambda: fetch_fred("WRESBAL", 5), [])
+    treast_s = safe(lambda: fetch_fred("TREAST", 5), [])
+    tga_s = safe(lambda: fetch_fred("WTREGEN", 5), [])
+    mmf_aum_s = safe(lambda: fetch_fred("MMMFFAQ027S", 5), [])
+    mmf_tbill_s = safe(lambda: fetch_fred("MMMFTBQ027S", 5), [])
+    sofr_s = safe(lambda: fetch_fred("SOFR", 5), [])
+    iorb_s = safe(lambda: fetch_fred("IORB", 5), [])
+    hy_s = safe(lambda: fetch_fred("BAMLH0A0HYM2", 10), [])
+    vix_s = safe(lambda: fetch_fred("VIXCLS", 10), [])
+    real10_s = safe(lambda: fetch_fred("DFII10", 5), [])
+    us30_s = safe(lambda: fetch_fred("DGS30", 5), [])
+
+    payload = {
+        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "cpiIndex": cpi_s[-1][1] if cpi_s else 337.196,
+        "cpiMom": round(((cpi_s[-1][1] / cpi_s[-2][1]) - 1) * 100, 2) if len(cpi_s) &gt;= 2 else 0.28,
+        "cpiYoy": round(((cpi_s[-1][1] / cpi_s[-13][1]) - 1) * 100, 2) if len(cpi_s) &gt;= 13 else 2.75,
+        "corePceIndex": round(pce_s[-1][1], 3) if pce_s else 131.312,
+        "corePceMom": round(((pce_s[-1][1] / pce_s[-2][1]) - 1) * 100, 2) if len(pce_s) &gt;= 2 else 0.29,
+        "corePceYoy": round(((pce_s[-1][1] / pce_s[-13][1]) - 1) * 100, 2) if len(pce_s) &gt;= 13 else 2.82,
+        "nfpTotalK": round(nfp_s[-1][1]) if nfp_s else 159209,
+        "nfpMomK": round(nfp_s[-1][1] - nfp_s[-2][1]) if len(nfp_s) &gt;= 2 else 142,
+        "nfp3mAvgK": round((nfp_s[-1][1] - nfp_s[-4][1]) / 3) if len(nfp_s) &gt;= 4 else 158,
+        "unempRate": unemp_s[-1][1] if unemp_s else 4.0,
+        "dxy": round(dxy_s[-1][1], 2) if dxy_s else 106.85,
+        "brentOil": round(brent_s[-1][1], 2) if brent_s else 101.36,
+        "wtiOil": round(wti_s[-1][1], 2) if wti_s else 96.80,
+        "wresbalB": round(wresbal_s[-1][1] / 1000) if wresbal_s else 3220,
+        "treastB": round(treast_s[-1][1] / 1000) if treast_s else 4215,
+        "tgaBalanceB": round(tga_s[-1][1] / 1000) if tga_s else 785,
+        "totalAum": round(mmf_aum_s[-1][1] / 1000) if mmf_aum_s else 8090,
+        "mmfTbillB": round(mmf_tbill_s[-1][1] / 1000) if mmf_tbill_s else 3840,
+        "sofr": round(sofr_s[-1][1], 2) if sofr_s else 4.15,
+        "iorb": round(iorb_s[-1][1], 2) if iorb_s else 4.15,
+        "hySpread": round(hy_s[-1][1] * 100) if hy_s else 376,
+        "vixNow": round(vix_s[-1][1], 2) if vix_s else 26.23,
+        "realYield10y": round(real10_s[-1][1], 2) if real10_s else 1.92,
+        "us30y": round(us30_s[-1][1], 2) if us30_s else 5.30,
+    }
+    with open("macro_data.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    main()</pre>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+            <span class="mono text-amber font-bold" style="font-size:12px;">2. File: .github/workflows/update_macro.yml</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sky" onclick="downloadCode('codeYml', 'update_macro.yml')">⬇️ Tải file .yml</button>
+              <button class="btn btn-amber" onclick="copyCode('codeYml')">📋 Copy YAML</button>
+            </div>
+          </div>
+          <pre id="codeYml" class="code-block">name: Auto Update Macro Data JSON
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python etl_macro_pipeline.py
+      - run: |
+          git config user.name "Macro-ETL-Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add macro_data.json
+          git diff --quiet &amp;&amp; git diff --staged --quiet || (git commit -m "chore: auto-update macro_data.json" &amp;&amp; git push)</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Cập nhật tin Fed mới trong ngày -->
+  <div id="catalystModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:560px;">
+      <div class="modal-head">
+        <div>
+          <div class="mono text-amber" style="font-size:11px;">DAILY DESK INTEL • EVENT-DRIVEN TELEMETRY</div>
+          <div style="font-size:16px;font-weight:800;color:#fff;">+ Cập Nhật Tin Tức / Động Thái Fed Mới Trong Ngày</div>
+        </div>
+        <button class="btn" onclick="closeCatalystModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="mono text-muted" style="font-size:11.5px;display:block;margin-bottom:6px;">1. Tiêu đề động thái mới của Fed hôm nay:</label>
+          <input id="inCatHead" class="form-input" type="text" />
+        </div>
+        <div>
+          <label class="mono text-muted" style="font-size:11.5px;display:block;margin-bottom:6px;">2. Mở ngăn kéo đường ống số liệu tương ứng:</label>
+          <select id="inCatType" class="form-select">
+            <option value="rmp">⚡ RMP ($10B–$25B/tháng) — Bơm thanh khoản ngầm giữ mốc Ample</option>
+            <option value="srf">🏦 SRF / Repo Spike — Căng thẳng thanh khoản liên ngân hàng</option>
+            <option value="tga">🏛️ TGA &amp; Phát hành Nợ QRA — Hút/bơm tiền tài khóa</option>
+            <option value="fomc">📉 FOMC &amp; Lãi suất Thực — Đường cong lợi suất dài hạn</option>
+          </select>
+        </div>
+        <div>
+          <label class="mono text-muted" style="font-size:11.5px;display:block;margin-bottom:6px;">3. Giải mã góc nhìn Chính trị — Tiền tệ:</label>
+          <textarea id="inCatNote" class="form-textarea" rows="3"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:6px;">
+          <button class="btn" onclick="closeCatalystModal()">Hủy</button>
+          <button class="btn btn-primary" onclick="saveCatalyst()">🚀 Kích Hoạt &amp; Mở Đường Ống Số Liệu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+
+    <!-- =================================================================== -->
+    <!-- HEADER & SCENARIO CONTROL BAR                                       -->
+    <!-- =================================================================== -->
+    <header class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px;">
+            <span class="badge badge-cyan" style="font-size:13px;padding:5px 10px;">TD</span>
+            <h1 style="font-size:22px;font-weight:800;letter-spacing:-0.01em;color:#fff;">
+              Top-Down Macro, Geopolitical &amp; Liquidity Terminal v3.0
+            </h1>
+            <span id="activeScenarioBadge" class="badge badge-cyan">Thực tế 14/12/2026 (RMP)</span>
+          </div>
+          <p class="text-muted" style="font-size:13px;">
+            💡 <strong class="text-cyan">Tương tác trực tiếp:</strong> Nháy chuột vào <span class="editable" style="color:#fff;font-family:var(--font-mono);font-size:12px;">bất kỳ con số gạch chân nào</span> để sửa trực tiếp — toàn bộ biểu đồ, đồng hồ và khuyến nghị sẽ tự động tính toán lại tức thì.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btnSyncLive" class="btn btn-cyan" onclick="syncAllOnlineSources()">🔄 Đồng bộ API Live</button>
+          <button class="btn btn-sky" onclick="exportMacroJson()">📥 Xuất macro_data.json</button>
+          <button class="btn btn-amber" onclick="openEtlModal()">🐍 Code Python ETL &amp; Deploy</button>
+        </div>
+      </div>
+
+      <!-- Scenario Selector Buttons -->
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span class="mono text-muted" style="font-size:11px;margin-right:4px;">KỊCH BẢN MÔ PHỎNG:</span>
+        <button id="pill_actual_dec2026" class="preset-btn active" onclick="applyPreset('actual_dec2026')">
+          📌 Thực tế 14/12/2026 (RMP + Internal Rotation)
+        </button>
+        <button id="pill_week_a_stress" class="preset-btn" onclick="applyPreset('week_a_stress')">
+          🚨 Kịch bản Tuần Tới A (Funding Stress &amp; Dầu $115)
+        </button>
+        <button id="pill_week_b_gold" class="preset-btn" onclick="applyPreset('week_b_gold')">
+          🛡️ Kịch bản Tuần Tới B (Tháo chạy Phòng thủ &amp; Vàng/BTC Bứt Phá)
+        </button>
+        <button id="pill_week_c_riskon" class="preset-btn" onclick="applyPreset('week_c_riskon')">
+          🚀 Kịch bản Tuần Tới C (Hạ nhiệt &amp; Risk-On)
+        </button>
+      </div>
+
+      <!-- Live Telemetry Status Bar -->
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(31,46,69,0.6);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12px;">
+        <div id="liveStatusText" class="text-muted">
+          Khởi tạo dữ liệu thực tế 14/12/2026 (RMP $10B/tháng • CPI 337.196 • NFP 159.209K • Brent $101.36) — Sẵn sàng đồng bộ API.
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span id="badgeFeedJson" class="badge badge-slate">macro_data.json: Standby</span>
+          <span id="badgeFeedSofr" class="badge badge-slate">NYFed SOFR: Standby</span>
+          <span id="badgeFeedCot" class="badge badge-slate">CFTC COT: Standby</span>
+          <span id="badgeFeedCrypto" class="badge badge-slate">BTC &amp; F&amp;G: Standby</span>
+          <span id="badgeFeedFiscal" class="badge badge-slate">FiscalData QRA: Standby</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- RADAR SỰ KIỆN FED TRONG NGÀY & NGĂN KÉO ĐƯỜNG ỐNG SỐ LIỆU           -->
+    <!-- =================================================================== -->
+    <section class="panel" style="border-color:rgba(245, 158, 11, 0.45);">
+      <div class="panel-header">
+        <div>
+          <span class="tier-eyebrow text-amber">RADAR SỰ KIỆN FED TRONG NGÀY &amp; NGĂN KÉO ĐƯỜNG ỐNG SỐ LIỆU (EVENT-DRIVEN PLUMBING)</span>
+          <h2 id="catHeadlineDisplay" class="tier-title">
+            RMP ($10B/tháng — Reserve Management Purchases) — Bơm thanh khoản kỹ thuật giữ mốc Ample
+          </h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+            <span id="catPublicBadge" class="badge badge-coral">🎭 Thông điệp Công khai: Diều hâu / Giữ trần lãi suất 4.50%</span>
+            <span id="catStealthBadge" class="badge badge-cyan">⚙️ Hành động Thực chất: Nới lỏng kỹ thuật chặn đáy dự trữ</span>
+          </div>
+        </div>
+        <button class="btn btn-amber" onclick="openCatalystModal()">+ Cập Nhật Tin Fed Mới Trong Ngày</button>
+      </div>
+
+      <!-- 4 Interactive Plumbing Tabs -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button id="plumbTab_rmp" class="tab-btn active" onclick="switchPlumbingTab('rmp')">⚡ RMP ($10B/tháng)</button>
+        <button id="plumbTab_srf" class="tab-btn" onclick="switchPlumbingTab('srf')">🏦 SRF / Repo Spike</button>
+        <button id="plumbTab_tga" class="tab-btn" onclick="switchPlumbingTab('tga')">🏛️ TGA &amp; Phát Hành Nợ</button>
+        <button id="plumbTab_fomc" class="tab-btn" onclick="switchPlumbingTab('fomc')">📉 FOMC &amp; Lãi Suất Thực</button>
+      </div>
+
+      <!-- Dynamic 4-Metric Drawer -->
+      <div id="plumbingDrawerBody"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TẦNG 0: XUNG NHỊP VĨ MÔ (BLS/BEA), ĐỊA CHÍNH TRỊ & HOÀN VỐN QRA     -->
+    <!-- =================================================================== -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="tier-eyebrow text-coral">TẦNG 0 • XUNG NHỊP VĨ MÔ (BLS &amp; BEA), PHONG VŨ BIỂU ĐỊA CHÍNH TRỊ &amp; HOÀN VỐN KHO BẠC QRA</span>
+          <h2 class="tier-title">Lạm Phát (CPI / Core PCE), Việc Làm (NFP), DXY / Brent / WTI &amp; Đấu Thầu QRA</h2>
+        </div>
+        <span class="tier-sub">BLS Public API v2 • BEA / FRED Mirror • US Treasury FiscalData</span>
+      </div>
+
+      <!-- 3 Macro & Geopolitical Cards -->
+      <div class="grid-3" style="margin-bottom:18px;">
+        <!-- Card 1: Lạm phát CPI & Core PCE -->
+        <div class="sub-card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono text-coral font-bold" style="font-size:12px;">🔥 1. LẠM PHÁT (CPI &amp; CORE PCE)</span>
+            <span id="t0InflBadge" class="badge badge-coral">STICKY INFLATION</span>
+          </div>
+
+          <div class="inner-box">
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;" class="mono text-muted">
+              <span>BLS CPI-U [CUUR0000SA0] • T11/2026</span>
+              <span class="text-cyan">No-Key API</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;flex-wrap:wrap;gap:6px;">
+              <div class="mono font-extrabold" style="font-size:17px;">
+                CPI: <span data-key="cpiIndex" data-format="fixed3" class="editable">337.196</span>
+              </div>
+              <div class="mono font-bold text-amber" style="font-size:12px;">
+                MoM: <span data-key="cpiMom" data-format="signed2" class="editable-amber">+0.28</span>% |
+                YoY: <span data-key="cpiYoy" data-format="signed2" class="editable-amber">+2.75</span>%
+              </div>
+            </div>
+          </div>
+
+          <div class="inner-box" style="border-color:rgba(245,158,11,0.35);">
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;" class="mono text-amber">
+              <span>CORE PCE (Thước đo lõi Fed)</span>
+              <span>BEA + FRED [PCEPILFE]</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;flex-wrap:wrap;gap:6px;">
+              <div class="mono font-extrabold" style="font-size:17px;">
+                PCE: <span data-key="corePceIndex" data-format="fixed3" class="editable-amber">131.312</span>
+              </div>
+              <div class="mono font-bold text-coral" style="font-size:12px;">
+                MoM: <span data-key="corePceMom" data-format="signed2" class="editable-amber">+0.29</span>% |
+                YoY: <span data-key="corePceYoy" data-format="signed2" class="editable-amber">+2.82</span>%
+              </div>
+            </div>
+            <div class="mono text-muted" style="font-size:10.5px;margin-top:6px;padding-top:6px;border-top:1px solid var(--border-subtle);">
+              Nguồn: BEA Release Scanner + bản sao FRED [PCEPILFE]
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Lao động Mỹ (BLS Monthly) -->
+        <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono text-sky font-bold" style="font-size:12px;">👷 2. LAO ĐỘNG &amp; VIỆC LÀM (BLS)</span>
+            <span id="t0LaborBadge" class="badge badge-sky">SOFT LANDING</span>
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="inner-box">
+              <div class="mono text-muted" style="font-size:10.5px;">NFP [CES0000000001]</div>
+              <div class="mono font-extrabold" style="font-size:19px;margin-top:4px;">
+                <span data-key="nfpTotalK" data-format="comma0" class="editable">159.209</span><span class="text-muted" style="font-size:12px;">K</span>
+              </div>
+              <div class="mono text-muted" style="font-size:10.5px;margin-top:2px;">Tháng 11/2026</div>
+            </div>
+            <div class="inner-box">
+              <div class="mono text-muted" style="font-size:10.5px;">Thất Nghiệp [LNS14000000]</div>
+              <div class="mono font-extrabold text-cyan" style="font-size:19px;margin-top:4px;">
+                <span data-key="unempRate" data-format="fixed1" class="editable">4.0</span>%
+              </div>
+              <div class="mono text-muted" style="font-size:10.5px;margin-top:2px;">Sahm Rule &lt; 4.3%</div>
+            </div>
+          </div>
+
+          <div class="inner-box" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="mono text-muted" style="font-size:10.5px;">Thay đổi việc làm ròng:</div>
+              <div class="mono font-extrabold text-sky" style="font-size:15px;">
+                <span data-key="nfpMomK" data-format="signed0" class="editable">+142</span>K việc làm
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono text-muted" style="font-size:10.5px;">Trung bình 3 tháng:</div>
+              <div class="mono font-extrabold" style="font-size:15px;">
+                <span data-key="nfp3mAvgK" data-format="signed0" class="editable">+158</span>K/tháng
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Phong vũ biểu Địa chính trị (DXY, Brent, WTI, GPR, CB Gold) -->
+        <div class="sub-card-amber" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono text-amber font-bold" style="font-size:12px;">🛢️ 3. ĐỊA CHÍNH TRỊ &amp; NĂNG LƯỢNG</span>
+            <span id="t0OilBadge" class="badge badge-coral">OIL &gt; $100 SHOCK</span>
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="inner-box" style="border-color:rgba(245,158,11,0.4);">
+              <div class="mono text-muted" style="font-size:10.5px;">Dầu Brent</div>
+              <div class="mono font-extrabold text-amber" style="font-size:17px;">
+                $<span data-key="brentOil" data-format="fixed2" class="editable-amber">101.36</span>
+              </div>
+              <div class="mono text-coral font-bold" style="font-size:11px;">
+                <span data-key="brentChgPct" data-format="signed2" class="editable-amber">+6.48</span>%
+              </div>
+            </div>
+            <div class="inner-box" style="border-color:rgba(245,158,11,0.4);">
+              <div class="mono text-muted" style="font-size:10.5px;">Dầu WTI</div>
+              <div class="mono font-extrabold text-orange" style="font-size:17px;">
+                $<span data-key="wtiOil" data-format="fixed2" class="editable-amber">96.80</span>
+              </div>
+              <div class="mono text-coral font-bold" style="font-size:11px;">
+                <span data-key="wtiChgPct" data-format="signed2" class="editable-amber">+5.90</span>%
+              </div>
+            </div>
+          </div>
+
+          <div class="inner-box" style="display:flex;justify-content:space-between;align-items:center;font-size:12px;" class="mono">
+            <span>DXY: <strong class="text-sky"><span data-key="dxy" data-format="fixed2" class="editable">106.85</span></strong></span>
+            <span>GPR Index: <strong class="text-amber"><span data-key="gprIndex" data-format="int" class="editable-amber">142</span></strong></span>
+            <span>NHTW Vàng: <strong class="text-cyan">+<span data-key="cbGoldTonnes" data-format="int" class="editable">245</span>t/Q</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geopolitical Stagflationary Insight -->
+      <div class="callout callout-coral" style="margin-bottom:18px;">
+        <span style="font-size:18px;">🌐</span>
+        <div>
+          <div class="mono text-coral font-bold" style="font-size:11.5px;margin-bottom:3px;">TRUYỀN DẪN KINH TẾ — ĐỊA CHÍNH TRỊ (STAGFLATIONARY FRICTION)</div>
+          <p id="t0GeoInsight"></p>
+        </div>
+      </div>
+
+      <!-- QRA -> TGA -> MMF Bridge + FiscalData Auctions Table -->
+      <div class="sub-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <span class="mono text-sky font-bold" style="font-size:12.5px;">🏛️ HOÀN VỐN KHO BẠC QRA &amp; ĐẤU THẦU FISCALDATA ➔ TGA ➔ NHU CẦU T-BILLS MMF</span>
+          <span class="mono text-muted" style="font-size:11px;">Bid-to-Cover &gt; 2.50x = Cầu MMF rất mạnh</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;gap:12px;">
+          <div class="inner-box" style="border-color:rgba(56,189,248,0.35);">
+            <div class="mono text-sky font-bold" style="font-size:10.5px;">1. KẾ HOẠCH QRA KHO BẠC MỸ</div>
+            <div style="font-size:12.5px;font-weight:600;margin-top:4px;">Giữ ổn định Coupon, linh hoạt tăng cung T-Bills ngắn hạn (<span data-key="qraTbillMix" data-format="int" class="editable text-sky">64</span>% nợ ròng)</div>
+          </div>
+          <div class="inner-box" style="border-color:rgba(245,158,11,0.35);">
+            <div class="mono text-amber font-bold" style="font-size:10.5px;">2. TÀI KHOẢN TGA TẠI FED [WTREGEN]</div>
+            <div class="mono font-extrabold" style="font-size:18px;margin-top:4px;">
+              $<span data-key="tgaBalanceB" data-format="comma0" class="editable-amber">785</span>B
+              <span class="text-amber" style="font-size:12px;">(<span data-key="tgaDeltaB" data-format="signed1" class="editable-amber">+24.0</span>B/tuần)</span>
+            </div>
+          </div>
+          <div class="inner-box" style="border-color:rgba(45,212,191,0.35);">
+            <div class="mono text-cyan font-bold" style="font-size:10.5px;">3. MMF HẤP THỤ T-BILLS [MMMFTBQ027S]</div>
+            <div class="mono font-extrabold text-cyan" style="font-size:18px;margin-top:4px;">
+              $<span data-key="mmfTbillB" data-format="comma0" class="editable">3.840</span>B
+              <span id="dispTbillShare" class="text-muted" style="font-size:12px;">(47.5% AUM)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kỳ Hạn Đấu Thầu</th>
+                <th>Quy Mô</th>
+                <th>Lợi Suất Trúng Thầu (High Yield)</th>
+                <th>Bid-to-Cover</th>
+                <th>Tác Động Dòng Tiền</th>
+              </tr>
+            </thead>
+            <tbody class="mono">
+              <tr>
+                <td class="text-cyan font-bold">4-Week &amp; 13-Week T-Bills</td>
+                <td>$<span data-key="aucTbillSize" data-format="int" class="editable">145</span>B</td>
+                <td class="text-cyan font-bold"><span data-key="aucTbillYield" data-format="fixed2" class="editable">4.28</span>%</td>
+                <td><span data-key="aucTbillBtc" data-format="fixed2" class="editable">2.84</span>x</td>
+                <td style="font-family:var(--font-sans);color:#cbd5e1;"><strong>Government MMF</strong> hấp thụ &gt;65% thay thế ON RRP.</td>
+              </tr>
+              <tr>
+                <td class="text-sky font-bold">10-Year Treasury Note</td>
+                <td>$<span data-key="auc10ySize" data-format="int" class="editable">39</span>B</td>
+                <td class="text-sky font-bold"><span data-key="auc10yYield" data-format="fixed2" class="editable">4.42</span>%</td>
+                <td><span data-key="auc10yBtc" data-format="fixed2" class="editable">2.51</span>x</td>
+                <td style="font-family:var(--font-sans);color:#cbd5e1;">Định chuẩn chi phí vốn doanh nghiệp &amp; HY Spread.</td>
+              </tr>
+              <tr>
+                <td class="text-amber font-bold">30-Year Treasury Bond</td>
+                <td>$<span data-key="auc30ySize" data-format="int" class="editable-amber">22</span>B</td>
+                <td class="text-amber font-bold"><span data-key="us30y" data-format="fixed2" class="editable-amber">5.30</span>%</td>
+                <td><span data-key="auc30yBtc" data-format="fixed2" class="editable-amber">2.38</span>x</td>
+                <td style="font-family:var(--font-sans);color:#cbd5e1;">Mốc 5.30% hút quỹ hưu trí khóa lợi suất ➔ kéo Real Yield giảm ➔ đỡ Vàng.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TẦNG 1: SANKEY DIAGRAM — HƠN 8.000 TỶ USD ĐANG NẰM Ở ĐÂU?           -->
+    <!-- =================================================================== -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="tier-eyebrow text-cyan">TẦNG 1 • BÓC TÁCH CẤU TRÚC DÒNG VỐN MMF (SANKEY FLOW)</span>
+          <h2 id="t1Title" class="tier-title">Hơn 8.000 Tỷ USD Của Dòng Tiền Lớn Đang Nằm Ở Đâu?</h2>
+        </div>
+        <span class="tier-sub">Nguồn: ICI / Federal Reserve Z.1 • Đơn vị: Tỷ USD</span>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <div style="min-width:860px;position:relative;background:#0b121e;border:1px solid var(--border-subtle);border-radius:16px;height:375px;padding:20px;">
+          <!-- Inline SVG Sankey Streams -->
+          <svg viewBox="0 0 1000 350" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+            <defs>
+              <linearGradient id="gRetail" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.85" />
+              </linearGradient>
+              <linearGradient id="gInst" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.55" />
+              </linearGradient>
+              <linearGradient id="gGov" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0d9488" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.75" />
+              </linearGradient>
+              <linearGradient id="gPrime" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9f1239" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.75" />
+              </linearGradient>
+            </defs>
+
+            <!-- Grid -->
+            <g stroke="rgba(148,163,184,0.05)" stroke-width="1">
+              <line x1="250" y1="0" x2="250" y2="350" />
+              <line x1="500" y1="0" x2="500" y2="350" />
+              <line x1="750" y1="0" x2="750" y2="350" />
+              <line x1="0" y1="115" x2="1000" y2="115" />
+              <line x1="0" y1="235" x2="1000" y2="235" />
+            </g>
+
+            <!-- Retail Ribbon -->
+            <path id="ribbonRetail" d="M 220 125 C 390 125, 515 68, 720 68 L 720 110 C 515 110, 390 165, 220 165 Z" fill="url(#gRetail)" />
+            <path d="M 220 145 C 390 145, 515 89, 720 89" fill="none" stroke="#2dd4bf" stroke-width="3" />
+
+            <!-- Institutional Ribbon -->
+            <path d="M 220 175 C 285 175, 295 245, 362 245 L 362 265 C 285 265, 275 192, 220 192 Z" fill="url(#gInst)" />
+            <path d="M 220 183 C 285 183, 295 255, 362 255" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+
+            <!-- Gov MMF Ribbon -->
+            <path d="M 562 238 C 630 238, 655 195, 720 195 L 720 213 C 655 213, 630 253, 562 253 Z" fill="url(#gGov)" />
+            <path d="M 562 245 C 630 245, 655 204, 720 204" fill="none" stroke="#2dd4bf" stroke-width="2.5" />
+
+            <!-- Prime MMF Ribbon -->
+            <path d="M 562 259 C 630 259, 655 298, 720 298 L 720 314 C 655 314, 630 273, 562 273 Z" fill="url(#gPrime)" />
+            <path d="M 562 266 C 630 266, 655 306, 720 306" fill="none" stroke="#f43f5e" stroke-width="2.5" />
+          </svg>
+
+          <!-- Center Flow Pill -->
+          <div style="position:absolute;left:42%;top:26%;background:#090e17;border:1px solid rgba(45,212,191,0.7);border-radius:8px;padding:4px 10px;">
+            <span id="badgeRetailShare" class="mono font-extrabold text-cyan" style="font-size:12px;">78% OF FLOW</span>
+          </div>
+
+          <!-- Branch Labels -->
+          <div style="position:absolute;left:58.5%;top:46%;text-align:center;">
+            <div style="font-size:11px;font-weight:700;">Government MMF</div>
+            <div id="edgeGovLabel" class="mono font-bold text-cyan" style="font-size:11px;">(+9.6 tỷ USD)</div>
+          </div>
+          <div style="position:absolute;left:59.5%;top:77%;text-align:center;">
+            <div style="font-size:11px;font-weight:700;">Prime MMF</div>
+            <div id="edgePrimeLabel" class="mono font-bold text-coral" style="font-size:11px;">(-5.7 tỷ USD)</div>
+          </div>
+
+          <!-- Node 1: Total MMF -->
+          <div style="position:absolute;left:2%;top:23%;width:20%;background:#141e2e;border:1px solid #2b3d59;border-radius:14px;padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="badge badge-cyan">$</span>
+              <span class="mono text-muted" style="font-size:10px;">Z.1 TOTAL</span>
+            </div>
+            <span id="sourceStatusPill" class="badge badge-cyan" style="margin-bottom:6px;">TỔNG MMF TĂNG</span>
+            <div class="mono font-extrabold" style="font-size:20px;">
+              <span data-key="totalFlow" data-format="signed2" class="editable">+15.18</span> <span style="font-size:13px;font-weight:600;color:#cbd5e1;">tỷ USD</span>
+            </div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);font-size:11px;" class="text-muted">
+              Tổng tài sản: <strong class="mono" style="color:#fff;"><span data-key="totalAum" data-format="comma0" class="editable">8.090</span> tỷ USD</strong>
+            </div>
+          </div>
+
+          <!-- Node 2: Institutional -->
+          <div style="position:absolute;left:36.2%;top:57%;width:20%;background:#141e2e;border:1px solid rgba(56,189,248,0.5);border-radius:14px;padding:14px;">
+            <div class="mono text-muted font-bold" style="font-size:10.5px;">TỔ CHỨC (INSTITUTIONAL)</div>
+            <div id="dispInstFlow" class="mono font-extrabold" style="font-size:21px;margin:4px 0;">+3.34 tỷ USD</div>
+            <div id="dispInstSub" class="mono text-sky" style="font-size:11px;">22% dòng tiền ròng</div>
+          </div>
+
+          <!-- Node 3: Retail -->
+          <div style="position:absolute;right:2%;top:8%;width:25.5%;background:#141e2e;border:1px solid rgba(45,212,191,0.55);border-radius:14px;padding:14px;">
+            <div class="mono font-bold" style="font-size:11px;color:#cbd5e1;">CÁ NHÂN (RETAIL)</div>
+            <div class="mono font-extrabold" style="font-size:22px;margin:4px 0;">
+              <span data-key="retailFlow" data-format="signed2" class="editable">+11.84</span> <span style="font-size:14px;color:#cbd5e1;">tỷ USD</span>
+            </div>
+            <span id="badgeRetailPct" class="badge badge-cyan">78% Dòng tiền</span>
+          </div>
+
+          <!-- Node 4: Government MMF -->
+          <div style="position:absolute;right:2%;top:43%;width:25.5%;background:#141e2e;border:1px solid rgba(45,212,191,0.45);border-radius:14px;padding:12px 14px;">
+            <div style="font-size:13.5px;font-weight:700;">Government MMF</div>
+            <div class="mono font-extrabold text-cyan" style="font-size:17px;">
+              (<span data-key="govFlow" data-format="signed1" class="editable">+9.6</span> tỷ USD)
+            </div>
+            <div class="text-muted" style="font-size:11px;">Tài sản an toàn / Trái phiếu CP</div>
+          </div>
+
+          <!-- Node 5: Prime MMF -->
+          <div style="position:absolute;right:2%;top:72%;width:25.5%;background:#141e2e;border:1px solid rgba(244,63,94,0.5);border-radius:14px;padding:12px 14px;">
+            <div style="font-size:13.5px;font-weight:700;">Prime MMF</div>
+            <div class="mono font-extrabold text-coral" style="font-size:17px;">
+              (<span data-key="primeFlow" data-format="signed1" class="editable-amber">-5.7</span> tỷ USD)
+            </div>
+            <div class="text-muted" style="font-size:11px;">Tín dụng Doanh nghiệp (CP / CDs)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:16px;">
+        <span style="font-size:17px;">⚠️</span>
+        <div>
+          <div class="mono text-amber font-bold" style="font-size:11.5px;margin-bottom:2px;">INSIGHT CỐT LÕI</div>
+          <p id="t1InsightText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TẦNG 2: MA TRẬN CHẨN ĐOÁN KHẨU VỊ RỦI RO & DỮ LIỆU XÁC NHẬN         -->
+    <!-- =================================================================== -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="tier-eyebrow text-sky">TẦNG 2 • ĐỊNH VỊ TRẠNG THÁI DÒNG TIỀN ĐỊNH CHẾ (REGIME DETECTION)</span>
+          <h2 class="tier-title">Ma Trận Chẩn Đoán Khẩu Vị Rủi Ro &amp; Dữ Liệu Xác Nhận</h2>
+        </div>
+        <span id="t2ActivePill" class="badge badge-cyan" style="font-size:11.5px;padding:5px 12px;">CURRENT STATE: INTERNAL ROTATION</span>
+      </div>
+
+      <div class="grid-12" style="margin-bottom:16px;">
+        <!-- Left 7 Cols: Matrix Table -->
+        <div class="sub-card col-span-7">
+          <div style="font-size:14px;font-weight:800;margin-bottom:12px;">MA TRẬN CHẨN ĐOÁN (RISK APPETITE MATRIX)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trạng Thái (State)</th>
+                  <th>Đặc Trưng / Dòng Vốn</th>
+                  <th>Mức Độ Rủi Ro</th>
+                  <th style="text-align:right;">Đánh Giá</th>
+                </tr>
+              </thead>
+              <tbody id="regimeMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Validation Widget -->
+        <div class="sub-card col-span-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="font-size:14px;font-weight:800;">DỮ LIỆU XÁC NHẬN (INSTITUTIONAL MMF)</div>
+            <div class="mono text-muted" style="font-size:11px;">[DATA VALIDATION WIDGET — NHÁY SỐ ĐỂ SỬA]</div>
+          </div>
+
+          <div class="inner-box" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12px;font-weight:700;">Điều kiện 1: Tốc độ thay đổi tổng tài sản (Flow Direction)</div>
+            <div class="mono" style="font-size:12px;color:#cbd5e1;">
+              Tuần này: <strong style="color:#fff;"><span data-key="instNow" data-format="comma2" class="editable">4,963.98</span> tỷ</strong> |
+              Tuần trước: <strong><span data-key="instPrev" data-format="comma2" class="editable">4,960.64</span> tỷ</strong>
+            </div>
+            <div style="background:rgba(13,148,136,0.16);border:1px solid rgba(45,212,191,0.35);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div id="valInstDelta" class="mono font-extrabold text-cyan" style="font-size:14px;">Mức tăng = +0.067%</div>
+                <div id="valInstRule" style="font-size:11px;color:#cbd5e1;">(Nằm trong ngưỡng đi ngang ±0.1%)</div>
+              </div>
+              <svg width="60" height="30" viewBox="0 0 60 30">
+                <rect x="1" y="1" width="58" height="28" rx="4" fill="#090e17" stroke="#1f2e45" />
+                <path d="M 8 15 L 28 15 L 50 14" fill="none" stroke="#2dd4bf" stroke-width="2" />
+                <circle cx="50" cy="14" r="3" fill="#2dd4bf" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="inner-box" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12px;font-weight:700;">Điều kiện 2: Chỉ số phòng thủ (IDA - Government Allocation)</div>
+            <div class="mono" style="font-size:12px;color:#cbd5e1;">
+              Tuần này: <strong style="color:#fff;"><span data-key="idaNow" data-format="fixed2" class="editable">94.88</span>%</strong> |
+              Tuần trước: <strong><span data-key="idaPrev" data-format="fixed2" class="editable">94.75</span>%</strong>
+            </div>
+            <div style="background:rgba(13,148,136,0.16);border:1px solid rgba(45,212,191,0.35);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div id="valIdaDelta" class="mono font-extrabold text-cyan" style="font-size:14px;">Mức tăng = +0.13%</div>
+                <div id="valIdaRule" style="font-size:11px;color:#cbd5e1;">(Vượt ngưỡng xác nhận &gt;0.05%)</div>
+              </div>
+              <svg width="60" height="30" viewBox="0 0 60 30">
+                <rect x="1" y="1" width="58" height="28" rx="4" fill="#090e17" stroke="#1f2e45" />
+                <path d="M 8 22 L 22 18 L 36 20 L 50 8" fill="none" stroke="#2dd4bf" stroke-width="2" />
+                <polyline points="45,8 50,8 50,13" fill="none" stroke="#2dd4bf" stroke-width="1.8" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-sky">
+        <span class="badge badge-sky">i</span>
+        <p id="t2ConclusionText"></p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TẦNG 3: CẢNH BÁO SỚM — THANH KHOẢN (SOFR/IORB) & TÍN DỤNG (HY/VIX)  -->
+    <!-- =================================================================== -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="tier-eyebrow text-amber">TẦNG 3 • CẢNH BÁO SỚM (FUNDING &amp; CREDIT STRESS)</span>
+          <h2 class="tier-title">Cảnh Báo Sớm: Sự Phân Hóa Giữa Thanh Khoản Và Tín Dụng</h2>
+        </div>
+        <span class="tier-sub">SOFR • IORB • ICE BofA US High Yield OAS • CBOE VIX</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <!-- Left Gauge: SOFR vs IORB -->
+        <div class="sub-card" style="text-align:center;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="border-bottom:1px solid var(--border-subtle);padding-bottom:10px;">
+            <div style="font-size:16px;font-weight:800;">Thanh Khoản Hệ Thống (SOFR vs IORB)</div>
+            <div class="mono text-muted" style="font-size:10.5px;">MONETARY LIQUIDITY METRIC</div>
+          </div>
+
+          <div style="margin:12px auto;">
+            <svg viewBox="0 0 320 175" style="width:100%;max-width:330px;overflow:visible;">
+              <defs>
+                <linearGradient id="sofrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#64748b" />
+                  <stop offset="35%" stop-color="#38bdf8" />
+                  <stop offset="50%" stop-color="#2dd4bf" />
+                  <stop offset="75%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#f43f5e" />
+                </linearGradient>
+              </defs>
+              <path d="M 50 145 A 110 110 0 0 1 270 145" fill="none" stroke="#1e293b" stroke-width="18" />
+              <path d="M 50 145 A 110 110 0 0 1 270 145" fill="none" stroke="url(#sofrGrad)" stroke-width="14" />
+              <g fill="#94a3b8" font-family="monospace" font-size="10.5">
+                <text x="42" y="149" text-anchor="end">-50 bps</text>
+                <text x="76" y="58" text-anchor="end">-25 bps</text>
+                <text x="160" y="24" text-anchor="middle" fill="#fff" font-weight="700">0 bps</text>
+                <text x="244" y="58" text-anchor="start">+25 bps</text>
+                <text x="278" y="149" text-anchor="start">+50 bps</text>
+              </g>
+              <g id="sofrNeedle" class="gauge-needle" style="transform:rotate(0deg);">
+                <polygon points="156,145 160,48 164,145" fill="#e2e8f0" />
+                <circle cx="160" cy="145" r="9" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.5" />
+                <circle cx="160" cy="145" r="3.5" fill="#2dd4bf" />
+              </g>
+            </svg>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="mono font-bold" style="font-size:18px;">
+              <span class="text-cyan">SOFR: <span data-key="sofr" data-format="fixed2" class="editable">4.15</span>%</span>
+              <span class="text-muted" style="margin:0 8px;">|</span>
+              <span>IORB: <span data-key="iorb" data-format="fixed2" class="editable">4.15</span>%</span>
+            </div>
+            <div><span id="dispSofrBadge" class="badge badge-cyan" style="font-size:12px;">Chênh lệch 0 bps</span></div>
+            <p id="dispSofrDesc" style="font-size:13px;">Chênh lệch 0 bps. Hệ thống ngân hàng <strong class="text-cyan">KHÔNG thiếu USD</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Right Gauge: High Yield Spread + VIX Alert -->
+        <div class="sub-card" style="text-align:center;position:relative;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="border-bottom:1px solid var(--border-subtle);padding-bottom:10px;">
+            <div style="font-size:16px;font-weight:800;">Rủi Ro Tín Dụng (High Yield Spread)</div>
+            <div class="mono text-muted" style="font-size:10.5px;">CREDIT RISK / SPREAD METRIC</div>
+          </div>
+
+          <!-- VIX Alert Pill -->
+          <div style="margin:10px auto 0;background:rgba(120,53,15,0.55);border:1px solid rgba(245,158,11,0.65);border-radius:10px;padding:6px 12px;display:inline-flex;align-items:center;gap:8px;">
+            <span>⚠️</span>
+            <div class="mono" style="font-size:11.5px;text-align:left;">
+              <span id="vixLabel" class="text-amber font-bold">VIX Tăng:</span>
+              <strong style="color:#fff;margin-left:4px;">
+                <span data-key="vixPrev" data-format="fixed2" class="editable-amber">18.46</span> →
+                <span data-key="vixNow" data-format="fixed2" class="editable-amber">26.23</span>
+              </strong>
+            </div>
+          </div>
+
+          <div style="margin:6px auto;">
+            <svg viewBox="0 0 320 175" style="width:100%;max-width:330px;overflow:visible;">
+              <defs>
+                <linearGradient id="hyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="45%" stop-color="#94a3b8" />
+                  <stop offset="70%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#ef4444" />
+                </linearGradient>
+              </defs>
+              <path d="M 50 145 A 110 110 0 0 1 270 145" fill="none" stroke="#1e293b" stroke-width="18" />
+              <path d="M 50 145 A 110 110 0 0 1 270 145" fill="none" stroke="url(#hyGrad)" stroke-width="14" />
+              <g fill="#94a3b8" font-family="monospace" font-size="10.5">
+                <text x="42" y="149" text-anchor="end">+250</text>
+                <text x="64" y="75" text-anchor="end">+300</text>
+                <text x="122" y="30" text-anchor="middle">+350</text>
+                <text x="198" y="30" text-anchor="middle">+400</text>
+                <text x="256" y="75" text-anchor="start">+450</text>
+                <text x="278" y="149" text-anchor="start">+500 bps</text>
+              </g>
+              <g id="hyNeedle" class="gauge-needle" style="transform:rotate(0.7deg);">
+                <polygon points="156,145 160,46 164,145" fill="#fbbf24" />
+                <circle cx="160" cy="145" r="9" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5" />
+                <circle cx="160" cy="145" r="3.5" fill="#f59e0b" />
+              </g>
+            </svg>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="mono font-extrabold text-amber" style="font-size:18px;">
+              <span data-key="hyDelta" data-format="signed0" class="editable-amber">+28</span> bps <span id="dispHyTag" style="font-size:14px;">(Tăng vọt trong 1 tuần)</span>
+            </div>
+            <div class="mono text-muted" style="font-size:12px;">
+              Mức HY OAS: <strong style="color:#fff;"><span data-key="hySpread" data-format="int" class="editable-amber">376</span> bps</strong>
+            </div>
+            <p id="dispHyDesc" style="font-size:13px;">Chi phí huy động vốn của các doanh nghiệp tín nhiệm thấp đang <strong class="text-amber">phình to</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span style="font-size:17px;">⚠️</span>
+        <p id="t3InsightText"></p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TẦNG 4A: GIẢI PHẪU XAU/USD (COT NGẮN HẠN vs ETF VẬT CHẤT DÀI HẠN)   -->
+    <!-- =================================================================== -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="tier-eyebrow text-amber">TẦNG 4A • THẨM THẤU LIÊN THỊ TRƯỜNG VÀO VÀNG (XAU/USD ANATOMY)</span>
+          <h2 class="tier-title">Giải Phẫu XAU/USD: Sự Phân Hóa Giữa Đầu Cơ Và Đầu Tư</h2>
+        </div>
+        <div class="inner-box mono" style="padding:7px 14px;border-color:rgba(245,158,11,0.4);">
+          XAU/USD Spot: <strong class="text-amber">$<span data-key="goldSpot" data-format="comma0" class="editable-amber">3,738</span></strong>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <!-- COT Left Card -->
+        <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div style="font-size:15px;font-weight:800;margin-bottom:8px;">NGẮN HẠN (COT DỮ LIỆU TƯƠNG LAI)</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span id="cotBiasBadge" class="badge badge-cyan">▲ BULLISH BIAS</span>
+                <span id="cotNetBadge" class="badge badge-cyan">+2.56% NET CHANGE</span>
+              </div>
+            </div>
+            <svg width="88" height="44" viewBox="0 0 88 44">
+              <polyline points="8,34 24,28 40,30 56,19 72,12 82,6" fill="none" stroke="#2dd4bf" stroke-width="2.5" />
+              <polyline points="75,6 82,6 82,13" fill="none" stroke="#2dd4bf" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="grid-2" style="padding-top:12px;border-top:1px solid var(--border-subtle);">
+            <div>
+              <div class="text-muted" style="font-size:11.5px;">Trạng thái:</div>
+              <div id="cotStatusText" style="font-size:24px;font-weight:800;">Bullish</div>
+              <div class="mono text-muted" style="font-size:11px;margin-top:4px;">
+                Mua ròng: <strong class="text-cyan"><span data-key="cotTonnes" data-format="int" class="editable">471</span> tấn</strong> | COT: <strong class="text-cyan"><span data-key="goldCotIdx" data-format="int" class="editable">68</span>/100</strong>
+              </div>
+            </div>
+            <div>
+              <div class="text-muted" style="font-size:11.5px;">Net Change (Tuần):</div>
+              <div class="mono font-extrabold text-cyan" style="font-size:24px;">
+                <span data-key="cotPct" data-format="signed2" class="editable">+2.56</span>%
+              </div>
+            </div>
+          </div>
+          <p class="text-muted" style="font-size:12.5px;">Hợp đồng mua mới tăng, bán giảm — phản ánh dòng tiền đầu cơ lướt sóng tận dụng biến động ngắn hạn trên sàn COMEX.</p>
+        </div>
+
+        <!-- Physical ETF Right Card -->
+        <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div style="font-size:15px;font-weight:800;margin-bottom:8px;">DÀI HẠN (ETF VẬT CHẤT &amp; NHTW)</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span id="etfBiasBadge" class="badge badge-amber">▼ BEARISH BIAS</span>
+                <span id="etfFlowBadge" class="badge badge-amber">-1.6 TỶ USD</span>
+              </div>
+            </div>
+            <svg width="88" height="44" viewBox="0 0 88 44">
+              <polyline points="8,8 24,16 40,14 56,24 72,31 82,38" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+              <polyline points="75,38 82,38 82,31" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="grid-2" style="padding-top:12px;border-top:1px solid var(--border-subtle);">
+            <div>
+              <div class="text-muted" style="font-size:11.5px;">Trạng thái ETF:</div>
+              <div id="etfStatusText" style="font-size:24px;font-weight:800;">Bearish</div>
+              <div class="mono text-cyan" style="font-size:11px;margin-top:4px;">Đối trọng NHTW: +<span id="dispCbCounter">245</span> tấn/Q</div>
+            </div>
+            <div>
+              <div class="text-muted" style="font-size:11.5px;">Rút ròng ETF:</div>
+              <div class="mono font-extrabold text-amber" style="font-size:24px;">
+                <span data-key="etfUsd" data-format="signed1" class="editable-amber">-1.6</span> tỷ USD
+              </div>
+              <div class="mono text-amber" style="font-size:11px;margin-top:4px;">
+                Giảm: <span data-key="etfTonnes" data-format="signed0" class="editable-amber">-21</span> tấn (Tháng 11)
+              </div>
+            </div>
+          </div>
+          <p class="text-muted" style="font-size:12.5px;">Các quỹ ETF vàng vật chất phương Tây (SPDR Gold Shares) chốt lời giảm tỷ trọng, nhưng được cân bằng bởi lực mua dự trữ của NHTW ngoài phương Tây.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="flex-direction:column;gap:8px;">
+        <span class="badge badge-amber">⚠️ ĐÁNH GIÁ PHÂN TÍCH &amp; CHIẾN LƯỢC (XAU/USD)</span>
+        <ul style="padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:6px;">
+          <li><strong>Nghịch lý:</strong> Vàng phục hồi <span class="mono text-cyan">86 USD/phiên</span> bất chấp Fed diều hâu. Động lực thực sự đến từ Lợi suất Trái phiếu 30 năm (<strong class="mono text-amber"><span data-key="us30y" data-format="fixed2" class="editable-amber">5.30</span>%</strong>) thu hút quỹ hưu trí ➔ Đẩy giá trái phiếu lên ➔ Lợi suất thực giảm ➔ Hỗ trợ Vàng.</li>
+          <li><strong>Chiến lược:</strong> <span id="goldStratText">Chưa có xu hướng tăng bền vững. Đánh 2 chiều theo Dữ liệu Mỹ (T3/T4) xoay quanh vùng Pivot</span> <strong class="mono text-amber">$<span data-key="goldPivot" data-format="comma0" class="editable-amber">3.727</span>/oz</strong> (Hỗ trợ: <span class="mono text-cyan">$<span data-key="goldSupport" data-format="comma0" class="editable">3.685</span></span> | Kháng cự: <span class="mono text-amber">$<span data-key="goldResist" data-format="comma0" class="editable-amber">3.790</span></span>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TẦNG 4B: GIẢI PHẪU BTC/USD (CME COT vs US SPOT BITCOIN ETF)          -->
+    <!-- =================================================================== -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="tier-eyebrow text-orange">TẦNG 4B • PHONG VŨ BIỂU THANH KHOẢN RỦI RO CAO (BTC/USD ANATOMY)</span>
+          <h2 class="tier-title">Giải Phẫu BTC/USD: Sự Phân Hóa Giữa Đầu Cơ Phái Sinh Và Spot ETF</h2>
+        </div>
+        <div class="inner-box mono" style="padding:7px 14px;border-color:rgba(251,146,60,0.4);">
+          BTC/USD Spot: <strong class="text-orange">$<span data-key="btcSpot" data-format="comma0" class="editable-amber">48,050</span></strong>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <!-- CME COT Card -->
+        <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div style="font-size:15px;font-weight:800;margin-bottom:8px;">NGẮN HẠN (CME COT &amp; PHÁI SINH)</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span id="btcCotBadge" class="badge badge-cyan">▲ SHORT-COVERING</span>
+                <span class="badge badge-cyan">+<span data-key="btcOiPct" data-format="fixed1" class="editable">12.0</span>% OI</span>
+              </div>
+            </div>
+            <svg width="88" height="44" viewBox="0 0 88 44">
+              <polyline points="8,34 24,28 40,24 56,17 72,11 82,6" fill="none" stroke="#2dd4bf" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="grid-2" style="padding-top:12px;border-top:1px solid var(--border-subtle);">
+            <div>
+              <div class="text-muted" style="font-size:11.5px;">Leveraged Funds:</div>
+              <div style="font-size:21px;font-weight:800;">Đóng Short</div>
+              <div class="mono text-muted" style="font-size:11px;margin-top:4px;">
+                Tuần: <strong class="text-cyan"><span data-key="btcCotWeek" data-format="signed0" class="editable">+73</span> HĐ</strong> | COT: <strong class="text-cyan"><span data-key="btcCotIdx" data-format="int" class="editable">100</span>/100</strong>
+              </div>
+            </div>
+            <div>
+              <div class="text-muted" style="font-size:11.5px;">Vị Thế Ròng CME:</div>
+              <div class="mono font-extrabold text-cyan" style="font-size:22px;">
+                <span data-key="btcNetLev" data-format="signed0" class="editable">-868</span> HĐ
+              </div>
+            </div>
+          </div>
+          <p class="text-muted" style="font-size:12.5px;">Quỹ đòn bẩy trên CME liên tục đóng vị thế bán khống (mức Net Short thấp nhất 3 năm), đưa chỉ số COT 3Y lên vùng cực đại 100/100.</p>
+        </div>
+
+        <!-- Spot BTC ETF Card -->
+        <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div style="font-size:15px;font-weight:800;margin-bottom:8px;">DÀI HẠN (US SPOT BITCOIN ETF)</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span id="btcEtfBadge" class="badge badge-cyan">▲ BULLISH INFLOW</span>
+                <span id="btcEtfFlowBadge" class="badge badge-cyan">+0.57 TỶ USD</span>
+              </div>
+            </div>
+            <svg width="88" height="44" viewBox="0 0 88 44">
+              <polyline points="8,16 24,26 40,34 56,36 72,20 82,8" fill="none" stroke="#fb923c" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="grid-2" style="padding-top:12px;border-top:1px solid var(--border-subtle);">
+            <div>
+              <div class="text-muted" style="font-size:11.5px;">Trạng thái ETF:</div>
+              <div id="btcEtfStatus" style="font-size:21px;font-weight:800;">Hút ròng trở lại</div>
+              <div class="mono text-muted" style="font-size:11px;margin-top:4px;">
+                Fear &amp; Greed: <strong class="text-amber"><span data-key="btcFgi" data-format="int" class="editable-amber">14</span>/100</strong>
+              </div>
+            </div>
+            <div>
+              <div class="text-muted" style="font-size:11.5px;">Dòng vốn ròng:</div>
+              <div class="mono font-extrabold text-orange" style="font-size:22px;">
+                <span data-key="btcEtfUsd" data-format="signed2" class="editable-amber">+0.57</span> tỷ USD
+              </div>
+              <div class="mono text-orange" style="font-size:11px;margin-top:4px;">
+                Quy đổi: <span data-key="btcEtfCoins" data-format="signedComma0" class="editable-amber">+11,920</span> BTC
+              </div>
+            </div>
+          </div>
+          <p class="text-muted" style="font-size:12.5px;">Dòng vốn tổ chức giải ngân bắt đáy qua Spot ETF (chấm dứt 6 tuần rút ròng) bất chấp chỉ số tâm lý ở vùng Cực kỳ sợ hãi.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="border-color:rgba(251,146,60,0.4);flex-direction:column;gap:8px;">
+        <span class="badge badge-amber">⚠️ ĐÁNH GIÁ PHÂN TÍCH &amp; CHIẾN LƯỢC (BTC/USD)</span>
+        <ul style="padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:6px;">
+          <li id="btcMechText"></li>
+          <li><strong>Chiến lược:</strong> <span id="btcStratText">Giao dịch biên độ 2 chiều xoay quanh vùng Pivot</span> <strong class="mono text-orange">$<span data-key="btcPivot" data-format="comma0" class="editable-amber">47,800</span></strong> (Hỗ trợ: <span class="mono text-cyan">$<span data-key="btcSupport" data-format="comma0" class="editable">46,000</span></span> | Kháng cự: <span class="mono text-amber">$<span data-key="btcResist" data-format="comma0" class="editable-amber">50,000</span></span>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TẦNG 5: TƯ VẤN VĨ MÔ TOP-DOWN & CHIẾN LƯỢC HÀNH ĐỘNG TUẦN TỚI       -->
+    <!-- =================================================================== -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="tier-eyebrow text-cyan">TẦNG 5 • TƯ VẤN HÀNH ĐỘNG &amp; PHÂN BỔ DANH MỤC TUẦN TỚI (CROSS-ASSET PLAYBOOK)</span>
+          <h2 class="tier-title">Khuyến Nghị Chiến Lược Top-Down &amp; Phân Bổ Danh Mục Tuần Tới</h2>
+        </div>
+        <span id="allocRegimeTag" class="tier-sub text-cyan">Phòng thủ Chủ động (Internal Rotation)</span>
+      </div>
+
+      <!-- Dynamic Portfolio Allocation Bar -->
+      <div class="sub-card" style="margin-bottom:18px;">
+        <div class="mono font-bold" style="font-size:12px;margin-bottom:10px;">📊 GỢI Ý PHÂN BỔ DANH MỤC MÔ HÌNH (DYNAMIC ALLOCATION)</div>
+        <div class="alloc-track" style="margin-bottom:12px;">
+          <div id="barGov" class="alloc-seg" style="width:50%;background:#14b8a6;"></div>
+          <div id="barGold" class="alloc-seg" style="width:22%;background:#facc15;"></div>
+          <div id="barBtc" class="alloc-seg" style="width:13%;background:#f97316;"></div>
+          <div id="barCash" class="alloc-seg" style="width:15%;background:#38bdf8;"></div>
+        </div>
+        <div class="grid-4 mono" style="font-size:12px;">
+          <div class="inner-box" style="display:flex;justify-content:space-between;">
+            <span class="text-muted">● Gov MMF / T-Bills</span>
+            <strong id="txtGov" class="text-cyan">50%</strong>
+          </div>
+          <div class="inner-box" style="display:flex;justify-content:space-between;">
+            <span class="text-muted">● Vàng (XAU/USD)</span>
+            <strong id="txtGold" class="text-amber">22%</strong>
+          </div>
+          <div class="inner-box" style="display:flex;justify-content:space-between;">
+            <span class="text-muted">● Bitcoin (BTC/USD)</span>
+            <strong id="txtBtc" class="text-orange">13%</strong>
+          </div>
+          <div class="inner-box" style="display:flex;justify-content:space-between;">
+            <span class="text-muted">● Tiền mặt &amp; TP 30Y</span>
+            <strong id="txtCash" class="text-sky">15%</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Triggers & Actionable Commentary -->
+      <div class="grid-3">
+        <div class="sub-card">
+          <div class="mono text-cyan font-bold" style="font-size:12px;margin-bottom:8px;">🔗 1. CHUỖI TRUYỀN DẪN TỔNG HỢP</div>
+          <p id="advTransmission" style="font-size:13px;color:#cbd5e1;"></p>
+        </div>
+        <div class="sub-card">
+          <div class="mono text-amber font-bold" style="font-size:12px;margin-bottom:8px;">🎯 2. 3 NGƯỠNG KÍCH HOẠT TUẦN TỚI (TRIGGERS)</div>
+          <ul id="advTriggers" style="padding-left:16px;font-size:12.5px;color:#cbd5e1;display:flex;flex-direction:column;gap:6px;"></ul>
+        </div>
+        <div class="sub-card">
+          <div class="mono text-sky font-bold" style="font-size:12px;margin-bottom:8px;">🧭 3. KHUYẾN NGHỊ VỊ THẾ THỰC CHIẾN</div>
+          <div id="advActions" style="font-size:12.5px;color:#cbd5e1;display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU CHUẨN & 4 KỊCH BẢN MÔ PHỎNG
+    // =========================================================================
+    const PRESETS = {
+      actual_dec2026: {
+        badge: 'Thực tế 14/12/2026 (RMP)',
+        statusMsg: 'Dữ liệu chuẩn 14/12/2026: RMP $10B/tháng • CPI 337.196 (+2.75% YoY) • NFP 159.209K (+142K, Unemp 4.0%) • Brent $101.36.',
+        catalystHeadline: 'RMP ($10B/tháng — Reserve Management Purchases) — Bơm thanh khoản kỹ thuật giữ mốc Ample',
+        catalystType: 'rmp',
+        catalystPublic: 'Diều hâu / Giữ trần lãi suất 4.50%',
+        catalystStealth: 'Nới lỏng kỹ thuật chặn đáy dự trữ ($10B–$25B/tháng)',
+        catalystNote: 'Fed trì hoãn công bố lịch mua tài sản đến phút chót để bảo toàn vỏ bọc cứng rắn chống lạm phát (CPI 2.75%, Core PCE 2.82%, Brent $101.36), nhưng thực chất bơm oxy ngăn dự trữ ngân hàng trượt khỏi vùng Ample. Nhờ tính hoán đổi của tiền tệ (Fungibility), $10B mua T-Bills giải phóng bảng cân đối chảy tràn sang Tech/AI, Vàng và Bitcoin.',
+        wresbalB: 3220, ampleFloorB: 3100, rmpMonthlyB: 10.0, treastB: 4215, treast4wB: 12.5, stealthScore: 82,
+        onRrpB: 185, srfRepoB: 0.0, qraNetBillsB: 240,
+        cpiIndex: 337.196, cpiMom: 0.28, cpiYoy: 2.75,
+        corePceIndex: 131.312, corePceMom: 0.29, corePceYoy: 2.82,
+        nfpTotalK: 159209, nfpMomK: 142, nfp3mAvgK: 158, unempRate: 4.0,
+        dxy: 106.85, brentOil: 101.36, brentChgPct: 6.48, wtiOil: 96.80, wtiChgPct: 5.90,
+        gprIndex: 142, cbGoldTonnes: 245,
+        qraTbillMix: 64, tgaBalanceB: 785, tgaDeltaB: 24.0, mmfTbillB: 3840,
+        aucTbillSize: 145, aucTbillYield: 4.28, aucTbillBtc: 2.84,
+        auc10ySize: 39, auc10yYield: 4.42, auc10yBtc: 2.51,
+        auc30ySize: 22, us30y: 5.30, auc30yBtc: 2.38,
+        fedFunds: 4.50, realYield10y: 1.92,
+        totalAum: 8090, totalFlow: 15.18, retailFlow: 11.84, govFlow: 9.6, primeFlow: -5.7,
+        instNow: 4963.98, instPrev: 4960.64, idaNow: 94.88, idaPrev: 94.75,
+        sofr: 4.15, iorb: 4.15, hySpread: 376, hyDelta: 28, vixPrev: 18.46, vixNow: 26.23,
+        goldSpot: 3738, goldPivot: 3727, goldSupport: 3685, goldResist: 3790,
+        cotPct: 2.56, cotTonnes: 471, goldCotIdx: 68, etfUsd: -1.6, etfTonnes: -21,
+        btcSpot: 48050, btcPivot: 47800, btcSupport: 46000, btcResist: 50000,
+        btcCotWeek: 73, btcCotIdx: 100, btcOiPct: 12.0, btcNetLev: -868,
+        btcEtfUsd: 0.57, btcEtfCoins: 11920, btcFgi: 14
+      },
+      week_a_stress: {
+        badge: 'KB Tuần Tới A: Funding Stress',
+        statusMsg: 'KB Tuần Tới A: Dầu Brent vọt $115.00 đẩy kỳ vọng lạm phát, TGA hút $865B làm WRESBAL thủng sàn Ample ($3,035B), SOFR vọt 4.33%.',
+        catalystHeadline: '[CẢNH BÁO PLUMBING] Dự trữ NHTM thủng sàn Ample ($3,035B) — Cửa sổ Repo SRF kích hoạt $19.5B',
+        catalystType: 'srf',
+        catalystPublic: 'Hệ thống ngân hàng vẫn ổn định thanh khoản',
+        catalystStealth: 'Căng thẳng Repo buộc các ngân hàng vay khẩn cấp qua SRF ($19.5B)',
+        catalystNote: 'Cú sốc dầu Brent $115.00 khóa chặt khả năng hạ lãi suất, đẩy DXY lên 109.10. Tốc độ bơm RMP $10B/tháng chưa bù kịp tốc độ hút tiền của TGA ($865B), khiến dự trữ ngân hàng trượt dưới sàn Ample $3,100B.',
+        wresbalB: 3035, ampleFloorB: 3100, rmpMonthlyB: 10.0, treastB: 4225, treast4wB: 10.0, stealthScore: 32,
+        onRrpB: 95, srfRepoB: 19.5, qraNetBillsB: 310,
+        cpiIndex: 339.120, cpiMom: 0.57, cpiYoy: 3.25,
+        corePceIndex: 131.890, corePceMom: 0.44, corePceYoy: 3.12,
+        nfpTotalK: 159279, nfpMomK: 70, nfp3mAvgK: 122, unempRate: 4.3,
+        dxy: 109.10, brentOil: 115.00, brentChgPct: 13.46, wtiOil: 109.50, wtiChgPct: 13.12,
+        gprIndex: 175, cbGoldTonnes: 265,
+        qraTbillMix: 74, tgaBalanceB: 865, tgaDeltaB: 68.0, mmfTbillB: 3910,
+        aucTbillSize: 165, aucTbillYield: 4.44, aucTbillBtc: 2.48,
+        auc10ySize: 42, auc10yYield: 4.68, auc10yBtc: 2.28,
+        auc30ySize: 24, us30y: 5.48, auc30yBtc: 2.15,
+        fedFunds: 4.50, realYield10y: 2.18,
+        totalAum: 8045, totalFlow: -34.00, retailFlow: 8.00, govFlow: -18.0, primeFlow: -24.0,
+        instNow: 4921.98, instPrev: 4963.98, idaNow: 95.18, idaPrev: 94.88,
+        sofr: 4.33, iorb: 4.15, hySpread: 432, hyDelta: 56, vixPrev: 26.23, vixNow: 32.40,
+        goldSpot: 3670, goldPivot: 3727, goldSupport: 3625, goldResist: 3730,
+        cotPct: -1.50, cotTonnes: 450, goldCotIdx: 62, etfUsd: -2.4, etfTonnes: -32,
+        btcSpot: 43500, btcPivot: 46000, btcSupport: 42200, btcResist: 46500,
+        btcCotWeek: -320, btcCotIdx: 60, btcOiPct: -6.8, btcNetLev: -1450,
+        btcEtfUsd: -0.92, btcEtfCoins: -19800, btcFgi: 8
+      },
+      week_b_gold: {
+        badge: 'KB Tuần Tới B: Tháo chạy Phòng thủ',
+        statusMsg: 'KB Tuần Tới B: Fed nâng RMP lên $25B/tháng, NFP hạ nhiệt +92K (Unemp 4.2%), Tổ chức đổ +$38B vào Gov MMF, Vàng bứt phá $3,835 & BTC hồi $50,800.',
+        catalystHeadline: '[MỞ RỘNG VAN BƠM] Fed nâng quy mô RMP lên $25B/tháng trước rủi ro địa chính trị (GPR 185)',
+        catalystType: 'rmp',
+        catalystPublic: 'Cam kết duy trì ổn định giá cả',
+        catalystStealth: 'Tăng tốc RMP lên trần $25B/tháng — Bơm thanh khoản mạnh',
+        catalystNote: 'Thị trường lao động hạ nhiệt (+92K việc làm, thất nghiệp 4.2%) trong khi rủi ro địa chính trị đẩy GPR lên 185. Fed mở rộng RMP lên $25B/tháng, kéo lợi suất thực 10Y giảm về 1.65% và kích hoạt ETF Vàng mua ròng +$1.3B.',
+        wresbalB: 3275, ampleFloorB: 3100, rmpMonthlyB: 25.0, treastB: 4240, treast4wB: 25.0, stealthScore: 94,
+        onRrpB: 210, srfRepoB: 0.5, qraNetBillsB: 220,
+        cpiIndex: 337.720, cpiMom: 0.15, cpiYoy: 2.62,
+        corePceIndex: 131.510, corePceMom: 0.15, corePceYoy: 2.65,
+        nfpTotalK: 159301, nfpMomK: 92, nfp3mAvgK: 130, unempRate: 4.2,
+        dxy: 105.20, brentOil: 107.80, brentChgPct: 6.35, wtiOil: 102.60, wtiChgPct: 5.99,
+        gprIndex: 185, cbGoldTonnes: 295,
+        qraTbillMix: 60, tgaBalanceB: 695, tgaDeltaB: -32.0, mmfTbillB: 3920,
+        aucTbillSize: 140, aucTbillYield: 4.18, aucTbillBtc: 3.06,
+        auc10ySize: 39, auc10yYield: 4.22, auc10yBtc: 2.75,
+        auc30ySize: 22, us30y: 5.06, auc30yBtc: 2.69,
+        fedFunds: 4.50, realYield10y: 1.65,
+        totalAum: 8132, totalFlow: 42.00, retailFlow: 18.00, govFlow: 38.0, primeFlow: -14.0,
+        instNow: 4987.98, instPrev: 4963.98, idaNow: 95.32, idaPrev: 94.88,
+        sofr: 4.16, iorb: 4.15, hySpread: 412, hyDelta: 36, vixPrev: 26.23, vixNow: 27.50,
+        goldSpot: 3835, goldPivot: 3760, goldSupport: 3745, goldResist: 3890,
+        cotPct: 4.90, cotTonnes: 510, goldCotIdx: 92, etfUsd: 1.3, etfTonnes: 18,
+        btcSpot: 50800, btcPivot: 49200, btcSupport: 48000, btcResist: 52500,
+        btcCotWeek: 185, btcCotIdx: 100, btcOiPct: 14.5, btcNetLev: -680,
+        btcEtfUsd: 0.88, btcEtfCoins: 17400, btcFgi: 34
+      },
+      week_c_riskon: {
+        badge: 'KB Tuần Tới C: Hạ nhiệt & Risk-On',
+        statusMsg: 'KB Tuần Tới C: Dầu Brent hạ nhiệt về $84.50, Core PCE giảm về 2.45%, DXY lùi về 103.80, TGA giải ngân -$55B -> BTC bứt phá $53,200.',
+        catalystHeadline: '[THANH KHOẢN DỒI DÀO] TGA giải ngân -$55B kết hợp RMP $15B/tháng & giá dầu hạ nhiệt kích hoạt Risk-On',
+        catalystType: 'tga',
+        catalystPublic: 'Duy trì lập trường phụ thuộc dữ liệu',
+        catalystStealth: 'Bơm ròng kép từ TGA giải ngân + RMP $15B/tháng',
+        catalystNote: 'Giá dầu Brent hạ nhiệt về $84.50 giúp Core PCE giảm về 2.45%, kéo DXY lùi về 103.80. Kho bạc Mỹ giảm số dư TGA xuống $640B kết hợp cùng $15B/tháng từ RMP kích hoạt sóng Risk-On mạnh vào Spot Bitcoin ETF (+$1.52B).',
+        wresbalB: 3320, ampleFloorB: 3100, rmpMonthlyB: 15.0, treastB: 4230, treast4wB: 15.0, stealthScore: 96,
+        onRrpB: 245, srfRepoB: 0.0, qraNetBillsB: 180,
+        cpiIndex: 337.450, cpiMom: 0.08, cpiYoy: 2.38,
+        corePceIndex: 131.480, corePceMom: 0.13, corePceYoy: 2.45,
+        nfpTotalK: 159384, nfpMomK: 175, nfp3mAvgK: 164, unempRate: 3.9,
+        dxy: 103.80, brentOil: 84.50, brentChgPct: -16.63, wtiOil: 80.20, wtiChgPct: -17.15,
+        gprIndex: 112, cbGoldTonnes: 205,
+        qraTbillMix: 52, tgaBalanceB: 640, tgaDeltaB: -55.0, mmfTbillB: 3760,
+        aucTbillSize: 125, aucTbillYield: 4.05, aucTbillBtc: 2.95,
+        auc10ySize: 38, auc10yYield: 4.18, auc10yBtc: 2.65,
+        auc30ySize: 21, us30y: 5.18, auc30yBtc: 2.52,
+        fedFunds: 4.25, realYield10y: 1.75,
+        totalAum: 8104, totalFlow: 14.20, retailFlow: 6.20, govFlow: -0.5, primeFlow: 8.5,
+        instNow: 4971.98, instPrev: 4963.98, idaNow: 94.62, idaPrev: 94.88,
+        sofr: 4.14, iorb: 4.15, hySpread: 335, hyDelta: -41, vixPrev: 26.23, vixNow: 17.80,
+        goldSpot: 3695, goldPivot: 3727, goldSupport: 3650, goldResist: 3750,
+        cotPct: -0.85, cotTonnes: 460, goldCotIdx: 70, etfUsd: -1.1, etfTonnes: -14,
+        btcSpot: 53200, btcPivot: 50500, btcSupport: 49500, btcResist: 55000,
+        btcCotWeek: 420, btcCotIdx: 100, btcOiPct: 18.5, btcNetLev: -340,
+        btcEtfUsd: 1.52, btcEtfCoins: 29100, btcFgi: 56
+      }
+    };
+
+    let state = { ...PRESETS.actual_dec2026 };
+    let activeTab = 'rmp';
+
+    // =========================================================================
+    // 2. TIỆN ÍCH ĐỊNH DẠNG, TOAST & MODALS
+    // =========================================================================
+    function showToast(msg, icon = '⚡') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(hideToast, 4500);
+    }
+    function hideToast() { document.getElementById('toastBox').classList.add('hidden'); }
+
+    function openEtlModal() { document.getElementById('etlModal').classList.remove('hidden'); }
+    function closeEtlModal() { document.getElementById('etlModal').classList.add('hidden'); }
+
+    function openCatalystModal() {
+      document.getElementById('inCatHead').value = state.catalystHeadline;
+      document.getElementById('inCatType').value = state.catalystType || 'rmp';
+      document.getElementById('inCatNote').value = state.catalystNote;
+      document.getElementById('catalystModal').classList.remove('hidden');
+    }
+    function closeCatalystModal() { document.getElementById('catalystModal').classList.add('hidden'); }
+
+    function saveCatalyst() {
+      const h = document.getElementById('inCatHead').value.trim();
+      const t = document.getElementById('inCatType').value;
+      const n = document.getElementById('inCatNote').value.trim();
+      if (h) state.catalystHeadline = h;
+      state.catalystType = t;
+      if (n) state.catalystNote = n;
+      closeCatalystModal();
+      switchPlumbingTab(t);
+      showToast('Đã cập nhật tin tức Fed & mở ngăn kéo đường ống số liệu tương ứng!', '🚀');
+    }
+
+    function copyCode(id) {
+      const txt = document.getElementById(id).textContent;
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Đã copy mã nguồn vào Clipboard!', '📋');
+    }
+
+    function downloadCode(id, filename) {
+      const txt = document.getElementById(id).textContent;
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Đã tải xuống tệp ${filename}!`, '⬇️');
+    }
+
+    function fmt(val, rule) {
+      const n = Number(val) || 0;
+      switch (rule) {
+        case 'signed2': return (n >= 0 ? '+' : '-') + Math.abs(n).toFixed(2);
+        case 'signed1': return (n >= 0 ? '+' : '-') + Math.abs(n).toFixed(1);
+        case 'signed0': return (n >= 0 ? '+' : '-') + Math.round(Math.abs(n));
+        case 'signedComma0': return (n >= 0 ? '+' : '-') + Math.round(Math.abs(n)).toLocaleString('en-US');
+        case 'fixed3': return n.toFixed(3);
+        case 'fixed2': return n.toFixed(2);
+        case 'fixed1': return n.toFixed(1);
+        case 'comma2': return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        case 'comma0': return Math.round(n).toLocaleString('vi-VN');
+        default: return Math.round(n).toString();
+      }
+    }
+
+    // =========================================================================
+    // 3. INLINE CLICK-TO-EDIT ENGINE
+    // =========================================================================
+    function bindEditable(el) {
+      if (el.dataset.bound === '1') return;
+      el.dataset.bound = '1';
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (el.querySelector('input')) return;
+        const key = el.dataset.key;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.step = 'any';
+        inp.value = state[key];
+        inp.className = 'inline-input';
+        el.innerHTML = '';
+        el.appendChild(inp);
+        inp.focus();
+        inp.select();
+
+        const commit = () => {
+          const parsed = parseFloat(inp.value);
+          if (!isNaN(parsed)) {
+            state[key] = parsed;
+            if (key === 'govFlow' || key === 'primeFlow' || key === 'retailFlow') {
+              state.totalFlow = +(state.retailFlow + state.govFlow + state.primeFlow).toFixed(2);
+            }
+            if (key === 'wresbalB' || key === 'rmpMonthlyB') {
+              const buf = state.wresbalB - state.ampleFloorB;
+              state.stealthScore = Math.max(10, Math.min(99, Math.round(55 + buf / 8 + state.rmpMonthlyB * 1.4)));
+            }
+            document.getElementById('activeScenarioBadge').textContent = 'Tùy Chỉnh Trực Tiếp';
+            showToast(`Đã cập nhật [${key} = ${parsed}] và tính lại toàn bộ hệ thống!`, '⚡');
+          }
+          renderAll();
+        };
+        inp.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter') { ev.preventDefault(); commit(); }
+          else if (ev.key === 'Escape') renderAll();
+        });
+        inp.addEventListener('blur', commit);
+      });
+    }
+
+    function syncEditables() {
+      document.querySelectorAll('[data-key]').forEach(el => {
+        bindEditable(el);
+        if (el.querySelector('input')) return;
+        el.textContent = fmt(state[el.dataset.key], el.dataset.format);
+      });
+    }
+
+    // =========================================================================
+    // 4. RENDER PLUMBING DRAWER & ALL TIERS
+    // =========================================================================
+    function applyPreset(key) {
+      state = { ...PRESETS[key] };
+      activeTab = state.catalystType || 'rmp';
+      document.getElementById('activeScenarioBadge').textContent = state.badge;
+      document.getElementById('liveStatusText').textContent = state.statusMsg;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`pill_${key}`);
+      if (activeBtn) activeBtn.classList.add('active');
+      renderAll();
+    }
+
+    function switchPlumbingTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById(`plumbTab_${tab}`);
+      if (btn) btn.classList.add('active');
+      renderPlumbing();
+      syncEditables();
+    }
+
+    function renderPlumbing() {
+      document.getElementById('catHeadlineDisplay').textContent = state.catalystHeadline;
+      document.getElementById('catPublicBadge').textContent = `🎭 Thông điệp Công khai: ${state.catalystPublic}`;
+      document.getElementById('catStealthBadge').textContent = `⚙️ Hành động Thực chất: ${state.catalystStealth}`;
+
+      const box = document.getElementById('plumbingDrawerBody');
+      const buf = state.wresbalB - state.ampleFloorB;
+      const bufHtml = buf >= 0
+        ? `<span class="text-cyan font-bold">Buffer +$${buf}B trên Ample</span>`
+        : `<span class="text-coral font-bold">THỦNG SÀN -$${Math.abs(buf)}B</span>`;
+
+      if (activeTab === 'rmp') {
+        box.innerHTML = `
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="sub-card">
+              <div class="mono text-muted" style="font-size:10.5px;">WRESBAL • DỰ TRỮ NHTM TẠI FED</div>
+              <div class="mono font-extrabold" style="font-size:21px;margin:4px 0;">$<span data-key="wresbalB" data-format="comma0" class="editable">${fmt(state.wresbalB, 'comma0')}</span>B</div>
+              <div class="mono" style="font-size:11px;">Sàn Ample: $<span data-key="ampleFloorB" data-format="comma0" class="editable-amber">${fmt(state.ampleFloorB, 'comma0')}</span>B (${bufHtml})</div>
+            </div>
+            <div class="sub-card-amber">
+              <div class="mono text-amber" style="font-size:10.5px;">TỐC ĐỘ BƠM RMP (STEALTH PUMP)</div>
+              <div class="mono font-extrabold text-amber" style="font-size:21px;margin:4px 0;">+<span data-key="rmpMonthlyB" data-format="fixed1" class="editable-amber">${state.rmpMonthlyB.toFixed(1)}</span>B/tháng</div>
+              <div class="mono text-muted" style="font-size:11px;">Khung kỹ thuật: $10.0B – $25.0B</div>
+            </div>
+            <div class="sub-card">
+              <div class="mono text-muted" style="font-size:10.5px;">TREAST • DANH MỤC T-BILLS FED</div>
+              <div class="mono font-extrabold text-sky" style="font-size:21px;margin:4px 0;">$<span data-key="treastB" data-format="comma0" class="editable">${fmt(state.treastB, 'comma0')}</span>B</div>
+              <div class="mono text-cyan" style="font-size:11px;">Biến động 4W: +<span data-key="treast4wB" data-format="fixed1" class="editable">${state.treast4wB.toFixed(1)}</span>B</div>
+            </div>
+            <div class="sub-card-cyan">
+              <div class="mono text-cyan" style="font-size:10.5px;">ĐIỂM ĐỆM THANH KHOẢN NGẦM</div>
+              <div class="mono font-extrabold text-cyan" style="font-size:21px;margin:4px 0;">+<span data-key="stealthScore" data-format="int" class="editable">${Math.round(state.stealthScore)}</span>/100</div>
+              <div class="mono" style="font-size:11px;">${state.stealthScore >= 60 ? '🛡️ Tấm khiên Bullish dài hạn' : '⚠️ Đệm thanh khoản suy yếu'}</div>
+            </div>
+          </div>
+          <div class="callout">
+            <span style="font-size:17px;">🧠</span>
+            <div>
+              <div class="mono text-amber font-bold" style="font-size:11px;margin-bottom:3px;">GIẢI MÃ CHÍNH TRỊ — TIỀN TỆ &amp; TÍNH HOÁN ĐỔI (FUNGIBILITY)</div>
+              <p>${state.catalystNote}</p>
+            </div>
+          </div>`;
+      } else if (activeTab === 'srf') {
+        const sp = Math.round((state.sofr - state.iorb) * 100);
+        box.innerHTML = `
+          <div class="grid-3">
+            <div class="sub-card">
+              <div class="mono text-muted" style="font-size:10.5px;">RPONTSYD • QUY MÔ ON RRP</div>
+              <div class="mono font-extrabold text-sky" style="font-size:21px;margin:4px 0;">$<span data-key="onRrpB" data-format="int" class="editable">${state.onRrpB}</span>B</div>
+              <div class="mono text-muted" style="font-size:11px;">Bãi đỗ tiền thừa MMF tại Fed</div>
+            </div>
+            <div class="sub-card">
+              <div class="mono text-muted" style="font-size:10.5px;">CHÊNH LỆCH SOFR - IORB</div>
+              <div class="mono font-extrabold ${sp > 5 ? 'text-coral' : 'text-cyan'}" style="font-size:21px;margin:4px 0;">${sp > 0 ? '+' : ''}${sp} bps</div>
+              <div class="mono text-muted" style="font-size:11px;">SOFR ${state.sofr.toFixed(2)}% vs IORB ${state.iorb.toFixed(2)}%</div>
+            </div>
+            <div class="sub-card-amber">
+              <div class="mono text-amber" style="font-size:10.5px;">KHỐI LƯỢNG BƠM REPO SRF</div>
+              <div class="mono font-extrabold text-amber" style="font-size:21px;margin:4px 0;">$<span data-key="srfRepoB" data-format="fixed1" class="editable-amber">${state.srfRepoB.toFixed(1)}</span>B</div>
+              <div class="mono text-muted" style="font-size:11px;">Ngưỡng bình thường: &lt; $2.0B</div>
+            </div>
+          </div>`;
+      } else if (activeTab === 'tga') {
+        const share = ((state.mmfTbillB / Math.max(state.totalAum, 1)) * 100).toFixed(1);
+        box.innerHTML = `
+          <div class="grid-3">
+            <div class="sub-card-amber">
+              <div class="mono text-amber" style="font-size:10.5px;">WTREGEN • SỐ DƯ TGA TẠI FED</div>
+              <div class="mono font-extrabold text-amber" style="font-size:21px;margin:4px 0;">$${fmt(state.tgaBalanceB, 'comma0')}B</div>
+              <div class="mono text-muted" style="font-size:11px;">Biến động tuần: ${fmt(state.tgaDeltaB, 'signed1')}B</div>
+            </div>
+            <div class="sub-card">
+              <div class="mono text-muted" style="font-size:10.5px;">PHÁT HÀNH T-BILLS RÒNG QRA</div>
+              <div class="mono font-extrabold text-sky" style="font-size:21px;margin:4px 0;">+$<span data-key="qraNetBillsB" data-format="int" class="editable">${state.qraNetBillsB}</span>B</div>
+              <div class="mono text-muted" style="font-size:11px;">Tỷ trọng T-Bills trong QRA: ${state.qraTbillMix}%</div>
+            </div>
+            <div class="sub-card-cyan">
+              <div class="mono text-cyan" style="font-size:10.5px;">MỨC HẤP THỤ CỦA MMF</div>
+              <div class="mono font-extrabold text-cyan" style="font-size:21px;margin:4px 0;">${share}% AUM</div>
+              <div class="mono text-muted" style="font-size:11px;">Nắm giữ $${fmt(state.mmfTbillB, 'comma0')}B T-Bills</div>
+            </div>
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div class="grid-3">
+            <div class="sub-card">
+              <div class="mono text-muted" style="font-size:10.5px;">TRẦN LÃI SUẤT ĐIỀU HÀNH FED</div>
+              <div class="mono font-extrabold text-sky" style="font-size:21px;margin:4px 0;"><span data-key="fedFunds" data-format="fixed2" class="editable">${state.fedFunds.toFixed(2)}</span>%</div>
+              <div class="mono text-muted" style="font-size:11px;">Diều hâu giữ lãi suất cao</div>
+            </div>
+            <div class="sub-card">
+              <div class="mono text-muted" style="font-size:10.5px;">DFII10 • LỢI SUẤT THỰC 10Y</div>
+              <div class="mono font-extrabold" style="font-size:21px;margin:4px 0;"><span data-key="realYield10y" data-format="fixed2" class="editable">${state.realYield10y.toFixed(2)}</span>%</div>
+              <div class="mono text-muted" style="font-size:11px;">Biến số nghịch đảo với XAU/USD</div>
+            </div>
+            <div class="sub-card-amber">
+              <div class="mono text-amber" style="font-size:10.5px;">DGS30 • LỢI SUẤT TP 30 NĂM</div>
+              <div class="mono font-extrabold text-amber" style="font-size:21px;margin:4px 0;">${state.us30y.toFixed(2)}%</div>
+              <div class="mono text-muted" style="font-size:11px;">Vùng hút cầu quỹ hưu trí (&gt;5.20%)</div>
+            </div>
+          </div>`;
+      }
+    }
+
+    function renderTier0() {
+      const share = ((state.mmfTbillB / Math.max(state.totalAum, 1)) * 100).toFixed(1);
+      document.getElementById('dispTbillShare').textContent = `(${share}% AUM)`;
+
+      const oilBadge = document.getElementById('t0OilBadge');
+      if (state.brentOil >= 100) {
+        oilBadge.textContent = 'OIL > $100 SHOCK';
+        oilBadge.className = 'badge badge-coral';
+      } else {
+        oilBadge.textContent = 'ENERGY CONTAINED';
+        oilBadge.className = 'badge badge-cyan';
+      }
+
+      const geoBox = document.getElementById('t0GeoInsight');
+      if (state.brentOil >= 100) {
+        geoBox.innerHTML = `<strong>Cú sốc năng lượng địa chính trị (Dầu Brent $${state.brentOil.toFixed(2)}/thùng, WTI $${state.wtiOil.toFixed(2)})</strong> kết hợp với <strong>Core PCE +${state.corePceYoy.toFixed(2)}% YoY</strong> và việc làm ổn định (<strong>NFP ${fmt(state.nfpTotalK, 'comma0')}K</strong>, thất nghiệp <strong>${state.unempRate.toFixed(1)}%</strong>) tạo ra ma sát đình lạm (Stagflationary Friction), buộc Fed neo lãi suất cao ở <strong>${state.fedFunds.toFixed(2)}%</strong> nhưng mở van bơm ngầm <strong>RMP ($${state.rmpMonthlyB.toFixed(1)}B/tháng)</strong> để bảo vệ thanh khoản hệ thống.`;
+      } else {
+        geoBox.innerHTML = `Giá dầu Brent hạ nhiệt về <strong>$${state.brentOil.toFixed(2)}/thùng</strong> giúp áp lực lạm phát Core PCE giảm về <strong>+${state.corePceYoy.toFixed(2)}% YoY</strong> và kéo <strong>DXY lùi về ${state.dxy.toFixed(2)}</strong>, mở dư địa thanh khoản cho các tài sản rủi ro cao như Bitcoin.`;
+      }
+    }
+
+    function renderTier1() {
+      const instNet = +(state.govFlow + state.primeFlow).toFixed(2);
+      const absSum = Math.abs(state.retailFlow) + Math.abs(instNet);
+      const retailPct = absSum > 0 ? Math.round((Math.abs(state.retailFlow) / absSum) * 100) : 0;
+
+      const baseK = Math.floor(state.totalAum / 1000) * 1000;
+      document.getElementById('t1Title').textContent = `Hơn ${baseK.toLocaleString('vi-VN')} Tỷ USD Của Dòng Tiền Lớn Đang Nằm Ở Đâu?`;
+      document.getElementById('badgeRetailShare').textContent = `${retailPct}% OF FLOW`;
+      document.getElementById('badgeRetailPct').textContent = `${retailPct}% Dòng tiền`;
+      document.getElementById('dispInstFlow').textContent = `${fmt(instNet, 'signed2')} tỷ USD`;
+      document.getElementById('dispInstSub').textContent = `${100 - retailPct}% dòng tiền ròng`;
+      document.getElementById('edgeGovLabel').textContent = `(${fmt(state.govFlow, 'signed1')} tỷ USD)`;
+      document.getElementById('edgePrimeLabel').textContent = `(${fmt(state.primeFlow, 'signed1')} tỷ USD)`;
+
+      const pill = document.getElementById('sourceStatusPill');
+      pill.textContent = state.totalFlow >= 0 ? 'TỔNG MMF TĂNG' : 'TỔNG MMF GIẢM';
+      pill.className = state.totalFlow >= 0 ? 'badge badge-cyan' : 'badge badge-coral';
+
+      document.getElementById('t1InsightText').innerHTML =
+        `Nhìn lướt qua tưởng tháo chạy khỏi rủi ro, nhưng thực tế <strong>${retailPct}%</strong> mức tăng đến từ cá nhân. Nhóm Tổ chức ("Big Boys") đang âm thầm luân chuyển dòng vốn khổng lồ từ tín dụng doanh nghiệp (<strong>Prime ${fmt(state.primeFlow, 'signed1')} tỷ USD</strong>) sang tài sản an toàn hơn (<strong>Government ${fmt(state.govFlow, 'signed1')} tỷ USD</strong>).`;
+    }
+
+    const MATRIX_ROWS = [
+      { id: 'defensive', name: 'Defensive Rotation', desc: 'Chuyển dịch vào tài sản phòng thủ', risk: 'LOW RISK', status: 'Thận trọng' },
+      { id: 'accumulation', name: 'Cash Accumulation', desc: 'Tích lũy tiền mặt & thanh khoản', risk: 'MINIMAL', status: 'Tích lũy' },
+      { id: 'credit_risk', name: 'Credit Risk Appetite', desc: 'Chấp nhận rủi ro tín dụng doanh nghiệp', risk: 'HIGH RISK', status: 'Chờ xác nhận' },
+      { id: 'reallocation', name: 'Risk Reallocation', desc: 'Tái phân bổ danh mục rủi ro', risk: 'MODERATE', status: 'Phân hóa' },
+      { id: 'funding_stress', name: 'Funding Stress', desc: 'Áp lực thanh khoản thị trường', risk: 'ELEVATED', status: 'Theo dõi' },
+      { id: 'internal_rotation', name: 'Internal Rotation', desc: 'Dòng vốn luân chuyển nội bộ (MMF Allocation)', risk: 'CURRENT STATE', status: 'ĐANG DIỄN RA' },
+      { id: 'neutral', name: 'Mixed/Neutral', desc: 'Trạng thái hỗn hợp / trung tính', risk: 'NEUTRAL', status: 'Đi ngang' }
+    ];
+
+    function renderTier2() {
+      const instPct = state.instPrev > 0 ? ((state.instNow - state.instPrev) / state.instPrev) * 100 : 0;
+      const idaDiff = state.idaNow - state.idaPrev;
+      const sp = Math.round((state.sofr - state.iorb) * 100);
+
+      document.getElementById('valInstDelta').textContent = `${instPct >= 0 ? 'Mức tăng' : 'Mức giảm'} = ${(instPct >= 0 ? '+' : '') + instPct.toFixed(3)}%`;
+      document.getElementById('valInstRule').textContent = Math.abs(instPct) <= 0.1 ? '(Nằm trong ngưỡng đi ngang ±0.1%)' : '(Vượt ngưỡng biến động ±0.1%)';
+      document.getElementById('valIdaDelta').textContent = `${idaDiff >= 0 ? 'Mức tăng' : 'Mức giảm'} = ${fmt(idaDiff, 'signed2')}%`;
+      document.getElementById('valIdaRule').textContent = idaDiff > 0.05 ? '(Vượt ngưỡng xác nhận >0.05%)' : '(Trong biên độ ±0.05%)';
+
+      let activeId = 'internal_rotation';
+      if (sp >= 10 || instPct < -0.3) activeId = 'funding_stress';
+      else if (Math.abs(instPct) <= 0.1 && idaDiff > 0.05) activeId = 'internal_rotation';
+      else if (instPct > 0.1 && idaDiff > 0.05) activeId = 'defensive';
+      else if (idaDiff < -0.05 && state.primeFlow > 0) activeId = 'credit_risk';
+      else if (instPct < -0.1) activeId = 'reallocation';
+
+      const activeObj = MATRIX_ROWS.find(r => r.id === activeId);
+      document.getElementById('t2ActivePill').textContent = `CURRENT STATE: ${activeObj.name.toUpperCase()}`;
+
+      document.getElementById('regimeMatrixBody').innerHTML = MATRIX_ROWS.map(r => {
+        if (r.id === activeId) {
+          return `<tr class="active-regime">
+            <td style="font-weight:800;color:#fff;">${r.name}</td>
+            <td style="color:#f1f5f9;">${r.desc}</td>
+            <td><span class="badge" style="background:#22d3ee;color:#08101c;">CURRENT STATE</span></td>
+            <td style="text-align:right;" class="mono font-extrabold text-cyan">ĐANG DIỄN RA</td>
+          </tr>`;
+        }
+        return `<tr>
+          <td style="color:#cbd5e1;">${r.name}</td>
+          <td class="text-muted">${r.desc}</td>
+          <td class="mono text-muted" style="font-size:11px;">${r.risk}</td>
+          <td style="text-align:right;" class="text-muted">${r.status}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('t2ConclusionText').innerHTML =
+        `<strong class="mono text-sky">KẾT LUẬN:</strong> Trạng thái hiện tại là <strong>${activeObj.name}</strong> — 'Big Boys' không hoảng loạn rút vốn diện rộng (tổng quy mô biến động ${(instPct >= 0 ? '+' : '') + instPct.toFixed(3)}%), nhưng đang từ chối rủi ro tín dụng doanh nghiệp (Prime) để ẩn nấp vào Government MMF.`;
+
+      return { activeId, activeObj, sp };
+    }
+
+    function renderTier3() {
+      const sp = Math.round((state.sofr - state.iorb) * 100);
+      const sofrDeg = (Math.max(-50, Math.min(50, sp)) / 50) * 90;
+      document.getElementById('sofrNeedle').style.transform = `rotate(${sofrDeg}deg)`;
+
+      const badge = document.getElementById('dispSofrBadge');
+      badge.textContent = `Chênh lệch ${sp > 0 ? '+' : ''}${sp} bps`;
+      badge.className = sp <= 3 ? 'badge badge-cyan' : 'badge badge-coral';
+      document.getElementById('dispSofrDesc').innerHTML = sp <= 3
+        ? `Chênh lệch ${sp} bps. Hệ thống ngân hàng <strong class="text-cyan">KHÔNG thiếu USD</strong>.`
+        : `Chênh lệch +${sp} bps. <strong class="text-coral">CẢNH BÁO CĂNG THẲNG THANH KHOẢN USD</strong>.`;
+
+      const hyClamped = Math.max(250, Math.min(500, state.hySpread));
+      const hyDeg = ((hyClamped - 250) / 250) * 180 - 90;
+      document.getElementById('hyNeedle').style.transform = `rotate(${hyDeg}deg)`;
+
+      document.getElementById('vixLabel').textContent = state.vixNow >= state.vixPrev ? 'VIX Tăng:' : 'VIX Giảm:';
+      document.getElementById('dispHyTag').textContent = state.hyDelta >= 0 ? '(Tăng vọt trong 1 tuần)' : '(Thu hẹp trong tuần)';
+      document.getElementById('dispHyDesc').innerHTML = state.hyDelta >= 0
+        ? `Chi phí huy động vốn của các doanh nghiệp tín nhiệm thấp đang <strong class="text-amber">phình to</strong>.`
+        : `Chi phí vay vốn doanh nghiệp hạ nhiệt, áp lực rủi ro tín dụng giảm bớt.`;
+
+      document.getElementById('t3InsightText').innerHTML =
+        `<strong class="mono text-amber">INSIGHT:</strong> <strong class="text-sky">Có tiền cho vay</strong> (SOFR–IORB ${sp} bps) không đồng nghĩa với <strong class="text-sky">Sẵn sàng cho vay</strong> (HY Spread ${fmt(state.hyDelta, 'signed0')} bps, VIX ${state.vixNow.toFixed(2)}). Dòng tiền đang kén chọn và đòi hỏi biên an toàn cao hơn.`;
+
+      return { sp };
+    }
+
+    function renderTier4And5(regimeInfo, liqInfo) {
+      document.getElementById('dispCbCounter').textContent = Math.round(state.cbGoldTonnes);
+
+      // Gold badges
+      const cotBull = state.cotPct >= 0;
+      document.getElementById('cotBiasBadge').textContent = cotBull ? '▲ BULLISH BIAS' : '▼ BEARISH BIAS';
+      document.getElementById('cotNetBadge').textContent = `${fmt(state.cotPct, 'signed2')}% NET CHANGE`;
+      document.getElementById('cotStatusText').textContent = cotBull ? 'Bullish' : 'Bearish';
+
+      const etfBear = state.etfUsd < 0;
+      document.getElementById('etfBiasBadge').textContent = etfBear ? '▼ BEARISH BIAS' : '▲ BULLISH BIAS';
+      document.getElementById('etfFlowBadge').textContent = `${fmt(state.etfUsd, 'signed1')} TỶ USD`;
+      document.getElementById('etfStatusText').textContent = etfBear ? 'Bearish' : 'Bullish';
+
+      // BTC badges & narrative
+      const btcEtfBull = state.btcEtfUsd >= 0;
+      document.getElementById('btcEtfBadge').textContent = btcEtfBull ? '▲ BULLISH INFLOW' : '▼ OUTFLOW PRESSURE';
+      document.getElementById('btcEtfFlowBadge').textContent = `${fmt(state.btcEtfUsd, 'signed2')} TỶ USD`;
+      document.getElementById('btcEtfStatus').textContent = btcEtfBull ? 'Hút ròng trở lại' : 'Rút ròng thận trọng';
+
+      document.getElementById('btcMechText').innerHTML =
+        `<strong>Cơ chế thanh khoản:</strong> Bitcoin đóng vai trò <strong>High-Beta Liquidity Barometer</strong>. Khi SOFR–IORB giữ ở <strong>${liqInfo.sp} bps</strong> và Spot ETF đạt <strong>${fmt(state.btcEtfUsd, 'signed2')} tỷ USD</strong>, lực cầu tổ chức đang đỡ giá quanh <strong>$${fmt(state.btcSupport, 'comma0')}</strong> bất chấp VIX ở mức <strong>${state.vixNow.toFixed(2)}</strong>.`;
+
+      // Tier 5 Allocation & Strategy
+      let alloc = { gov: 50, gold: 22, btc: 13, cash: 15, label: 'Phòng thủ Chủ động (Internal Rotation)' };
+      if (regimeInfo.activeId === 'funding_stress' || liqInfo.sp > 10) {
+        alloc = { gov: 55, gold: 18, btc: 5, cash: 22, label: 'Bảo toàn Thanh khoản Tối đa (Funding Stress)' };
+      } else if (state.etfUsd > 0 && state.gprIndex >= 160) {
+        alloc = { gov: 45, gold: 32, btc: 10, cash: 13, label: 'Trú ẩn Địa chính trị & Vàng Bứt Phá' };
+      } else if (state.vixNow <= 20 && state.btcEtfUsd > 0.5 && state.hyDelta < 0) {
+        alloc = { gov: 32, gold: 20, btc: 30, cash: 18, label: 'Mở rộng Khẩu vị Rủi ro (Risk-On)' };
+      }
+
+      document.getElementById('allocRegimeTag').textContent = alloc.label;
+      document.getElementById('barGov').style.width = alloc.gov + '%';
+      document.getElementById('barGold').style.width = alloc.gold + '%';
+      document.getElementById('barBtc').style.width = alloc.btc + '%';
+      document.getElementById('barCash').style.width = alloc.cash + '%';
+
+      document.getElementById('txtGov').textContent = alloc.gov + '%';
+      document.getElementById('txtGold').textContent = alloc.gold + '%';
+      document.getElementById('txtBtc').textContent = alloc.btc + '%';
+      document.getElementById('txtCash').textContent = alloc.cash + '%';
+
+      document.getElementById('advTransmission').innerHTML =
+        `Áp lực giá dầu Brent (<strong>$${state.brentOil.toFixed(2)}</strong>) và thâm hụt ngân sách buộc Fed neo lãi suất <strong>${state.fedFunds.toFixed(2)}%</strong> nhưng bơm ngầm <strong>RMP ($${state.rmpMonthlyB.toFixed(1)}B/tháng)</strong> giữ dự trữ <strong>WRESBAL ($${fmt(state.wresbalB, 'comma0')}B)</strong> trên sàn Ample. Nhờ tính <strong>Fungible</strong>, thanh khoản chảy tràn sang <strong>Vàng ($${fmt(state.goldSpot, 'comma0')})</strong> và <strong>Spot BTC ETF (${fmt(state.btcEtfUsd, 'signed2')}B)</strong>.`;
+
+      document.getElementById('advTriggers').innerHTML = `
+        <li><strong>Trigger Dự Trữ &amp; RMP:</strong> Canh <strong>WRESBAL &lt; $${fmt(state.ampleFloorB, 'comma0')}B</strong> hoặc <strong>SOFR–IORB &gt; +10 bps</strong>. Nếu giữ vững trên Ample, tấm khiên RMP tiếp tục nâng đỡ thị trường.</li>
+        <li><strong>Trigger Tín Dụng &amp; Dầu:</strong> Canh <strong>Brent &gt; $110</strong> hoặc <strong>HY Spread &gt; 400 bps</strong>. Khi VIX hạ dưới 22, dòng vốn tổ chức sẽ ngừng rút khỏi Prime MMF.</li>
+        <li><strong>Trigger Vàng &amp; BTC:</strong> Vàng cần <strong>ETF đảo chiều dương</strong> để vượt kháng cự <strong>$${fmt(state.goldResist, 'comma0')}</strong>; BTC cần giữ hỗ trợ <strong>$${fmt(state.btcSupport, 'comma0')}</strong> để hướng tới <strong>$${fmt(state.btcResist, 'comma0')}</strong>.</li>`;
+
+      document.getElementById('advActions').innerHTML = `
+        <p><strong>Vàng (XAU/USD):</strong> Giao dịch 2 chiều quanh Pivot <strong>$${fmt(state.goldPivot, 'comma0')}/oz</strong>; ưu tiên mua tại vùng hỗ trợ <strong>$${fmt(state.goldSupport, 'comma0')}</strong> nhờ bệ đỡ lực mua của NHTW (+${Math.round(state.cbGoldTonnes)} tấn/Q).</p>
+        <p><strong>Bitcoin (BTC/USD):</strong> Chia nhỏ vị thế tích lũy gần hỗ trợ tổ chức <strong>$${fmt(state.btcSupport, 'comma0')}</strong>, chốt lời từng phần quanh <strong>$${fmt(state.btcResist, 'comma0')}</strong>.</p>
+        <p><strong>Lõi Thanh Khoản:</strong> Neo <strong>${alloc.gov}%</strong> danh mục tại <strong>Government MMF / T-Bills</strong> và <strong>${alloc.cash}%</strong> ở Trái phiếu 30Y (${state.us30y.toFixed(2)}%) / Tiền mặt.</p>`;
+    }
+
+    // =========================================================================
+    // 5. ĐỒNG BỘ API LIVE (TRÌNH DUYỆT CORS + LOCAL JSON)
+    // =========================================================================
+    function setBadge(id, label, status) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = `${label}: ${status}`;
+      el.className = status === 'LIVE' ? 'badge badge-cyan' : 'badge badge-slate';
+    }
+
+    async function fetchJsonTimeout(url, ms = 4500) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) throw new Error(res.status);
+        return await res.json();
+      } catch (e) {
+        clearTimeout(t);
+        throw e;
+      }
+    }
+
+    async function syncAllOnlineSources() {
+      const btn = document.getElementById('btnSyncLive');
+      btn.textContent = '⏳ Đang đồng bộ...';
+      btn.disabled = true;
+
+      try {
+        const j = await fetchJsonTimeout(`./macro_data.json?t=${Date.now()}`, 2500);
+        if (j && typeof j.totalAum === 'number') {
+          Object.assign(state, j);
+          setBadge('badgeFeedJson', 'macro_data.json', 'LIVE');
+        }
+      } catch (e) {
+        setBadge('badgeFeedJson', 'macro_data.json', 'CACHED');
+      }
+
+      const [btcR, fngR, sofrR, cotGoldR, cotBtcR, fiscalR] = await Promise.allSettled([
+        fetchJsonTimeout('https://api.coinbase.com/v2/prices/BTC-USD/spot'),
+        fetchJsonTimeout('https://api.alternative.me/fng/?limit=1'),
+        fetchJsonTimeout('https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json'),
+        fetchJsonTimeout('https://publicreporting.cftc.gov/resource/6dca-aqww.json?cftc_contract_market_code=088691&$limit=2&$order=report_date_as_yyyy_mm_dd%20DESC'),
+        fetchJsonTimeout('https://publicreporting.cftc.gov/resource/gpe5-46if.json?cftc_contract_market_code=133741&$limit=2&$order=report_date_as_yyyy_mm_dd%20DESC'),
+        fetchJsonTimeout('https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?sort=-record_date&page[size]=5')
+      ]);
+
+      let cryptoOk = false;
+      if (btcR.status === 'fulfilled' && btcR.value?.data?.amount) {
+        const p = Math.round(parseFloat(btcR.value.data.amount));
+        if (!isNaN(p) && p > 0) { state.btcSpot = p; cryptoOk = true; }
+      }
+      if (fngR.status === 'fulfilled' && fngR.value?.data?.[0]?.value) {
+        const f = parseInt(fngR.value.data[0].value, 10);
+        if (!isNaN(f)) { state.btcFgi = f; cryptoOk = true; }
+      }
+      setBadge('badgeFeedCrypto', 'BTC & F&G', cryptoOk ? 'LIVE' : 'CACHED');
+
+      if (sofrR.status === 'fulfilled' && sofrR.value?.refRates?.[0]?.percentRate) {
+        state.sofr = +parseFloat(sofrR.value.refRates[0].percentRate).toFixed(2);
+        setBadge('badgeFeedSofr', 'NYFed SOFR', 'LIVE');
+      } else {
+        setBadge('badgeFeedSofr', 'NYFed SOFR', 'CACHED');
+      }
+
+      let cotOk = false;
+      if (cotGoldR.status === 'fulfilled' && Array.isArray(cotGoldR.value) && cotGoldR.value.length >= 2) {
+        const g0 = cotGoldR.value[0], g1 = cotGoldR.value[1];
+        const net0 = parseFloat(g0.noncomm_positions_long_all) - parseFloat(g0.noncomm_positions_short_all);
+        const net1 = parseFloat(g1.noncomm_positions_long_all) - parseFloat(g1.noncomm_positions_short_all);
+        const oi0 = parseFloat(g0.open_interest_all);
+        if (!isNaN(net0) && oi0 > 0) {
+          state.cotTonnes = Math.round((net0 * 100 * 31.1034768) / 1000000);
+          state.cotPct = +(((net0 - net1) / oi0) * 100).toFixed(2);
+          cotOk = true;
+        }
+      }
+      if (cotBtcR.status === 'fulfilled' && Array.isArray(cotBtcR.value) && cotBtcR.value.length >= 2) {
+        const b0 = cotBtcR.value[0], b1 = cotBtcR.value[1];
+        const l0 = parseFloat(b0.lev_money_positions_long) - parseFloat(b0.lev_money_positions_short);
+        const l1 = parseFloat(b1.lev_money_positions_long) - parseFloat(b1.lev_money_positions_short);
+        if (!isNaN(l0)) {
+          state.btcNetLev = Math.round(l0);
+          state.btcCotWeek = Math.round(l0 - l1);
+          cotOk = true;
+        }
+      }
+      setBadge('badgeFeedCot', 'CFTC COT', cotOk ? 'LIVE' : 'CACHED');
+
+      if (fiscalR.status === 'fulfilled' && Array.isArray(fiscalR.value?.data) && fiscalR.value.data.length > 0) {
+        const bill = fiscalR.value.data.find(r => (r.security_type || '').toLowerCase().includes('bill'));
+        if (bill) {
+          const y = parseFloat(bill.high_investment_rate || bill.high_yield);
+          const b = parseFloat(bill.bid_to_cover_ratio);
+          if (!isNaN(y) && y > 0) state.aucTbillYield = +y.toFixed(2);
+          if (!isNaN(b) && b > 0) state.aucTbillBtc = +b.toFixed(2);
+        }
+        setBadge('badgeFeedFiscal', 'FiscalData QRA', 'LIVE');
+      } else {
+        setBadge('badgeFeedFiscal', 'FiscalData QRA', 'CACHED');
+      }
+
+      renderAll();
+      btn.textContent = '🔄 Đồng bộ API Live';
+      btn.disabled = false;
+      showToast('Đã đồng bộ dữ liệu trực tuyến!', '✅');
+    }
+
+    function exportMacroJson() {
+      const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), ...state }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'macro_data.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất tệp macro_data.json!', '📥');
+    }
+
+    function renderAll() {
+      renderPlumbing();
+      syncEditables();
+      renderTier0();
+      renderTier1();
+      const rInfo = renderTier2();
+      const lInfo = renderTier3();
+      renderTier4And5(rInfo, lInfo);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      syncAllOnlineSources();
+    });
+  </script>
+</body>
+</html>
