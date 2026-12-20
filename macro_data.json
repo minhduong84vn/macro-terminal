@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 17:10:09 UTC",
+  "updated_at": "2026-12-20 21:25:39 UTC",
   "source": "GitHub Actions Python ETL v3.0 (FRED + BLS v2 + BEA + Treasury FiscalData + CFTC + Coinbase)",
   "plumbing": {
     "wresbal_b": 3220.0,
@@ -79,40 +79,11 @@
     "cot_index": 20
   },
   "btc": {
-    "spot": 46766.46,
+    "spot": 46626.91,
     "cot_net_contracts": -1075,
     "cot_weekly_change": -1311,
     "cot_index": 22,
     "fear_greed": 13
   },
-  "recent_auctions": [
-    {
-      "term": "5-Year",
-      "type": "Note",
-      "issue_date": "2026-10-30",
-      "high_yield": "null",
-      "bid_to_cover": "null"
-    },
-    {
-      "term": "19-Year 10-Month",
-      "type": "Bond",
-      "issue_date": "2026-10-23",
-      "high_yield": "null",
-      "bid_to_cover": "null"
-    },
-    {
-      "term": "13-Week",
-      "type": "Bill",
-      "issue_date": "2026-10-22",
-      "high_yield": "null",
-      "bid_to_cover": "null"
-    },
-    {
-      "term": "6-Week",
-      "type": "Bill",
-      "issue_date": "2026-10-22",
-      "high_yield": "null",
-      "bid_to_cover": "null"
-    }
-  ]
+  "recent_auctions": []
 }
