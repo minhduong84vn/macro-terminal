@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 13:31:52 UTC",
+  "updated_at": "2026-12-23 22:50:05 UTC",
   "source": "GitHub Actions Python ETL v3.0 (FRED + BLS v2 + BEA + Treasury FiscalData + CFTC + Coinbase)",
   "plumbing": {
     "wresbal_b": 3220.0,
@@ -42,9 +42,7 @@
     "pce_idx": 131.312,
     "pce_mom": 0.29,
     "pce_yoy": 2.82,
-    "bea_release_scan": [
-      "Personal Income and Outlays, November 2026        "
-    ],
+    "bea_release_scan": [],
     "nfp_total": 159209.0,
     "nfp_chg": 142,
     "nfp_3m": 158,
@@ -75,14 +73,14 @@
     "vix_curr": 26.23
   },
   "gold": {
-    "cot_net_pct": 0.23,
-    "cot_index": 20
+    "cot_net_pct": 0.34,
+    "cot_index": 21
   },
   "btc": {
-    "spot": 47121.88,
-    "cot_net_contracts": -1075,
-    "cot_weekly_change": -1311,
-    "cot_index": 22,
+    "spot": 46947.3,
+    "cot_net_contracts": 739,
+    "cot_weekly_change": 1814,
+    "cot_index": 50,
     "fear_greed": 10
   },
   "recent_auctions": [
