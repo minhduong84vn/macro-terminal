@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 14:00:59 UTC",
+  "updated_at": "2026-12-30 23:33:00 UTC",
   "source": "GitHub Actions Python ETL v3.0 (FRED + BLS v2 + BEA + Treasury FiscalData + CFTC + Coinbase)",
   "plumbing": {
     "wresbal_b": 3220.0,
@@ -9,6 +9,11 @@
     "on_rrp_b": 185.0
   },
   "fed_news": [
+    {
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "pub_date": "Wed, 30 Dec 2026 19:00:00 GMT",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+    },
     {
       "title": "Federal Reserve issues FOMC statement",
       "pub_date": "Wed, 9 Dec 2026 19:00:00 GMT",
@@ -28,11 +33,6 @@
       "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
       "pub_date": "Wed, 18 Nov 2026 19:00:00 GMT",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm"
-    },
-    {
-      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-      "pub_date": "Thu, 12 Nov 2026 17:45:00 GMT",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
     }
   ],
   "macro": {
@@ -73,14 +73,14 @@
     "vix_curr": 26.23
   },
   "gold": {
-    "cot_net_pct": 0.34,
-    "cot_index": 21
+    "cot_net_pct": -1.01,
+    "cot_index": 19
   },
   "btc": {
-    "spot": 48773.69,
-    "cot_net_contracts": 739,
-    "cot_weekly_change": 1814,
-    "cot_index": 50,
+    "spot": 49784.48,
+    "cot_net_contracts": 2523,
+    "cot_weekly_change": 1784,
+    "cot_index": 78,
     "fear_greed": 10
   },
   "recent_auctions": [
