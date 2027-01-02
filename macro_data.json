@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 23:32:00 UTC",
+  "updated_at": "2027-01-02 05:36:43 UTC",
   "source": "GitHub Actions Python ETL v3.0 (FRED + BLS v2 + BEA + Treasury FiscalData + CFTC + Coinbase)",
   "plumbing": {
     "wresbal_b": 3220.0,
@@ -81,11 +81,11 @@
     "cot_index": 19
   },
   "btc": {
-    "spot": 47094.24,
+    "spot": 46766.28,
     "cot_net_contracts": 2523,
     "cot_weekly_change": 1784,
     "cot_index": 78,
-    "fear_greed": 19
+    "fear_greed": 12
   },
   "recent_auctions": [
     {
